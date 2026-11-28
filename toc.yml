@@ -52,7 +52,7 @@ project:
           file: docs/chapters/sakila.md
         # Предметный указатель
         - title: Index
-          file: docs/chapters/index.ipynb
+          file: docs/chapters/sql-index.ipynb
     # Appendix
     - title: Appendix
       file: docs/appx/appx-about.md

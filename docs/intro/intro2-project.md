@@ -67,7 +67,7 @@ You can build all content with: jupyter book build --all
 
    ```text
    # Пример структуры
-   
+
    Learning-SQL/
    ├── .github/               # деплой в GitHub: создается автоматически
    │   └── workflows/         # командой `jupyter book init --gh-pages`
@@ -112,10 +112,10 @@ jupyter lab
 В верхнем правом углу интерфейса **Jupyter Lab** убедиться, что выбран Kernel нужного окружения. В нашем примере `Python [conda env:ds-book] *`
 :::
 
-По завершении сеанса Jupyter Lab обязательно закрываем через **Shut Down**.  
+По завершении сеанса Jupyter Lab обязательно закрываем через **Shut Down**.
 Если сервер в терминале сам не закрылся: {kbd}`Ctrl` + {kbd}`C`.  \
 Если не сработало: {kbd}`Ctrl` + {kbd}`Break`.
-                                                                     
+
 ---
 
 (project-content)=
@@ -171,7 +171,7 @@ project:
     - name: Planet Jupyter
   github: captain-jupyter/my-book
   # plugins: []
-  
+
   # Файл оглавления – внешний (отдельный)
   extends:
   - toc.yml                   # table of contents
@@ -265,7 +265,7 @@ project:
           file: docs/chapters/sakila.md
         # Предметный указатель
         - title: Index
-          file: docs/chapters/index.ipynb
+          file: docs/chapters/sql-index.ipynb
     # Appendix
     - title: Appendix
       file: docs/appx/appx-about.md
