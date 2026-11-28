@@ -412,7 +412,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18.x
+          node-version: 22.x
 
       - name: Install Jupyter Book (via myst)
         run: npm install -g jupyter-book
