@@ -1,5 +1,7 @@
 ---
 title: 4. Инициализация Git
+label: intro4-git
+thumbnail: null
 subtitle: SQL Lab in JupyterLab
 # license: CC-BY-4.0
 github: https://github.com/magus1968/learning-sql
@@ -32,12 +34,13 @@ abbreviations:
 
 :::{div}
 :class: text-xs
-Помним, что в предыдущем разделе [настроили **Git Bash**](https://magus1968.github.io/learning-sql/intro3-start/#id-3-1-git-bash) в качестве второго терминала для исполнения команд **Conda**
+Помним, что в предыдущем разделе [настроили **Git Bash**](#start-git-bash) в качестве второго терминала для исполнения команд **Conda**
 :::
 ::::
 
 ---
 
+(git-gitignore)=
 ## 4.1. Создание .gitignore
 
 Чтобы не отправлять на GitHub временные файлы, кэш сборки и т.д. создаем в корне локального проекта файл `.gitignore` :
@@ -98,6 +101,7 @@ notebooks/
 
 ---
 
+(git-init)=
 ## 4.2. Инициализация локального репозитория
 
 :::{code} bash
@@ -105,7 +109,7 @@ notebooks/
 
 # 1. Переходим в папку проекта (синтаксис Git Bash!)
 cd /d/GitHub/Books/Learning-SQL
-# или в папке проекта в Проводнике Windows: ПКМ –> Open Git Bash here
+# или в папке проекта в Проводнике Windows: ПКМ → Open Git Bash here
 
 # 2. Инициализируем пустой локальный Git-репозиторий
 git init
@@ -119,12 +123,14 @@ git commit -m "Initial commit: environment and project structure"
 
 ---
 
+(git-github-repo)=
 ## 4.3. Создание репозитория на GitHub
 
-Создаем на [GitHub](https://github.com) **пустой** репозиторий: **Сreate New ...** –> **New repository** –> **Create a new repository** (без _README.md_ и без _.gitignore_ которые мы создадим локально) –> **Create repository**.
+Создаем на [GitHub](https://github.com) **пустой** репозиторий: **Сreate New ...** → **New repository** → **Create a new repository** (без _README.md_ и без _.gitignore_ которые мы создадим локально) → **Create repository**.
 
 ---
 
+(git-ssh-remote)=
 ## 4.4. Связываем репозитории по SSH
 
 Поскольку у нас уже создан локальный репозиторий, выбираем на GitHub второй вариант подсказки `...or push an existing repository from the command line`:
@@ -162,12 +168,13 @@ git push -u origin main
 
 :::{div}
 :class: text-xs
-То есть когда в [ежедневной работе](https://magus1968.github.io/learning-sql/daily-workflow/) будем в **Git Bash** выключать сервер, то выходить из _`(ds-book)`_ перед фиксацией изменений и отправкой их в **GitHub** – _не_ требуется .
+То есть когда в [ежедневной работе](#daily-workflow-roadmap) будем в **Git Bash** выключать сервер, то выходить из _`(ds-book)`_ перед фиксацией изменений и отправкой их в **GitHub** – _не_ требуется .
 :::
 ::::
 
 ---
 
+(git-ssh-summary)=
 ## 4.5 Кратко по SSH
 
 **GitHub** в своей документации рекомендует:
@@ -176,7 +183,7 @@ git push -u origin main
 :header: Генерировать SSH-ключ **ed25519**
 
 ```bash
-ssh-keygen -t ed25519 -C "your_email@example.com"`
+ssh-keygen -t ed25519 -C "your_email@example.com"
 ```
 :::
 

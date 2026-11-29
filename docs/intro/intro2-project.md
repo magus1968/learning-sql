@@ -1,5 +1,7 @@
 ---
 title: 2. Создание проекта
+label: intro2-project
+thumbnail: null
 subtitle: SQL Lab in JupyterLab
 # license: CC-BY-4.0
 github: https://github.com/magus1968/learning-sql

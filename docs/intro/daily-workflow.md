@@ -1,5 +1,7 @@
 ---
 title: Daily Workflow
+label: daily-workflow
+thumbnail: null
 subtitle: SQL Lab in JupyterLab
 # license: CC-BY-4.0
 github: https://github.com/magus1968/learning-sql

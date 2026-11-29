@@ -1,5 +1,7 @@
 ---
 title: 1. Настройка рабочего пространства
+label: intro1-environment
+thumbnail: null
 subtitle: SQL Lab in JupyterLab
 # license: CC-BY-4.0
 github: https://github.com/magus1968/learning-sql

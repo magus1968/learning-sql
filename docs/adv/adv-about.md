@@ -1,5 +1,7 @@
 ---
 title: Создание инфраструктуры
+label: adv-about
+thumbnail: null
 # subtitle: SQL Lab in JupyterLab
 # github: https://github.com/magus1968/learning-sql
 # subject: Technical Portfolio

@@ -1,5 +1,7 @@
 ---
 title: 3. Локальный запуск сайта
+label: intro3-start
+thumbnail: null
 subtitle: SQL Lab in JupyterLab
 # license: CC-BY-4.0
 github: https://github.com/magus1968/learning-sql
@@ -25,10 +27,11 @@ abbreviations:
 
 На этом шаге нам потребуется второй терминал. Потому что один терминал **Anaconda Prompt** мы уже задействовали для запуска **Jupyter Lab**.
 
-Можно конечно запустить второе окно **Anaconda Prompt**. Hо в качестве второго терминала мы подготовим **Git Bash** и будем использовать его.
+Можно конечно запустить второе окно **Anaconda Prompt**. Но в качестве второго терминала мы подготовим **Git Bash** и будем использовать его.
 
 ---
 
+(start-git-bash)=
 ## 3.1. Настройка Git Bash
 
 Итак, **Git Bash** потребуется в качестве второго терминала для исполнения команд **Conda**. Настроим его.
@@ -38,6 +41,7 @@ abbreviations:
 Чтобы подружить **Git Bash** c **Conda** раз и навсегда _(научить **Git Bash** понимать команды **Conda** без ручного ввода путей)_:
 
 :::{code} bash
+:label: start-conda-bashrc
 # Git Bash: YOUR_USERNAME@COMPUTER MINGW64 ~
 
 # Выполнить команду для интеграции conda с профилем bash
@@ -59,6 +63,7 @@ A ~/.bash_profile that loads ~/.bashrc will be created for you.
 
 ---
 
+(start-local-site)=
 ## 3.2. Запуск локального вебсайта
 
 [Запускаем локальный вебсайт](https://jupyterbook.org/stable/get-started/build-websites/), чтобы посмотреть как выглядит результат в браузере. По сути мы локально тестируем будущий сайт: в **Jupyter Lab** вносим, правим, сохраняем – при каждом сохранении сайт в **браузере** обновляется.
@@ -74,12 +79,13 @@ jupyter book start
 ```
 _Для остановки сервера в терминале нажать {kbd}`Ctrl` + {kbd}`C`_
 
+(start-git-bash-here)=
 :::{hint} Лайфхак в Windows
 :class: dropdown
 :open: true
 Можно обойтись без ввода пути к папке проекта в терминале **Git Bash**.
 
-В Проводнике Windows заходим обычным образом в папку проекта: ПКМ –> **Open Git Bash here** и терминал **Git Bash** откроется сразу в нужной папке.
+В Проводнике Windows заходим обычным образом в папку проекта: ПКМ → **Open Git Bash here** и терминал **Git Bash** откроется сразу в нужной папке.
 :::
 
 ---
