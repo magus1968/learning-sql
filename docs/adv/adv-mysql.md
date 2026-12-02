@@ -9,7 +9,7 @@ subject: Technical Portfolio
 # subject: SQL Learning & Tooling
 venue: GitHub & GitVerse Pages
 abstract: |
-  В главе 2 Алан Болье предупреждает, что тема установки сервера MySQL на компьютере читателя выходит за рамки книги и при необходимости установку нужно будет выполнить самостоятельно.
+  В главе 2 Алан Болье отмечает, что тема установки сервера MySQL на компьютере читателя [выходит за рамки книги](#mysql-self-install) и при необходимости установку нужно будет выполнить самостоятельно.
   
   Данный раздел **закрывает вопрос установки** на компьютер пользователя **сервера базы данных MySQL** и базы данных **Sakila**.
 authors:
@@ -421,8 +421,8 @@ abbreviations:
 (mysql-client-launch)=
 ### Запуск клиента
 
-Запустим утилиту через меню Windows: \
-Пуск → MySQL → MySQL 8.0 Command Line Client - Unicode[^8]
+Запустим утилиту `mysql` через стандартный консольный клиент в меню Windows: \
+Пуск → MySQL → MySQL Server 8.0 → **MySQL 8.0 Command Line Client - Unicode**[^8]
 
 [^8]: Почему именно **Unicode**?
     - **MySQL 8.0 Command Line Client** – запускает консоль в стандартной для русской Windows кодировке **CP1251** (или OEM 866).
@@ -432,9 +432,10 @@ abbreviations:
     
     Однако если написать SQL-запрос с комментариями на русском языке или вставить в таблицу данные на кириллице, то в обычной консоли получим *кракозябры*. В Unicode-версии кириллица отобразится корректно.
 
-В открывшемся окне терминала появится запрос пароля суперпользователя.
+В открывшемся окне терминала появится запрос пароля суперпользователя:
 
 :::{code} cmd
+:label: mysql-code-client-password
 :filename: MySQL 8.0 Command Line Client - Unicode
 
 Enter password: ********
@@ -444,6 +445,7 @@ Enter password: ********
 При успешном входе отобразится приветствие сервера и приглашение командной строки `mysql>`:
 
 :::{code} cmd
+:label: mysql-code-client-welcome
 :filename: MySQL 8.0 Command Line Client - Unicode
 
 Enter password: ********
@@ -468,6 +470,7 @@ mysql>
 Для просмотра доступных баз данных выполним команду `SHOW DATABASES;`:
 
 :::{code} cmd
+:label: mysql-code-show-databases
 :filename: MySQL 8.0 Command Line Client - Unicode
 
 mysql> show databases;
@@ -490,6 +493,7 @@ mysql>
 Переключимся на нее `USE sakila;` и выведем список таблиц через `SHOW TABLES;`:
 
 :::{code} cmd
+:label: mysql-code-show-tables
 :filename: MySQL 8.0 Command Line Client - Unicode
 
 mysql> use sakila;
@@ -563,6 +567,7 @@ mysql -u root -p
 Например, так выглядит вызов `mysql` с вводом пароля суперпользователя и просмотром базы **Sakila** в командной строке Windows (**CMD**) и в **Git Bash**:
 
 :::{code} cmd
+:label: mysql-code-cmd-usage
 :filename: Command Prompt
 
 Microsoft Windows [Version 10.0.19044.7725]
@@ -593,7 +598,7 @@ mysql> show databases;
 | sys                |
 | world              |
 +--------------------+
-8 rows in set (0.06 sec)
+6 rows in set (0.06 sec)
 
 mysql> use sakila;
 Database changed
@@ -632,6 +637,7 @@ Bye
 :::
 
 :::{code} cmd
+:label: mysql-code-git-bash-usage
 :filename: Git Bash
 
 YOUR_USERNAME@COMPUTER MINGW64 ~
@@ -732,7 +738,7 @@ Bye
 
 2. [Скачивание](https://dev.mysql.com/doc/index-other.html) и [установка](https://dev.mysql.com/doc/sakila/en/sakila-installation.html) базы данных Sakila в случае, если сервер MySQL был установлен ранее без демонстрационной базы данных[^11].
 
-[^11]: Правда нужно понять насколько подробно расписывать, т.к. Алан Болье повествует об этом в начале Главы 2.
+[^11]: Правда нужно понять насколько подробно расписывать, т.к. Алан Болье повествует об этом [в начале](#sakila-load-steps) Главы 2.
 
 ```cmd
 mysql -u root -p < sakila-schema.sql

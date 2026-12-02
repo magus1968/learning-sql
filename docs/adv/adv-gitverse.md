@@ -389,7 +389,8 @@ touch deploy.yaml
 В созданный файл `.gitverse/workflows/deploy.yaml` добавляем конфигурацию, адаптированную под платформенные экшены GitVerse:
 
 :::{code} yaml
-:filename: deploy.yaml
+:label: deploy-yaml-updated
+:filename: .gitverse/workflows/deploy.yaml
 name: Deploy Jupyter Book to GitVerse Pages
 
 on:
