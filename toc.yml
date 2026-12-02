@@ -2,10 +2,10 @@ version: 1
 project:
   toc:
     # Главная страница
-    - file: docs/intro.md
+    - file: docs/intro.md               # the landing page
     # Get started
     - title: Быстрый старт
-      file: docs/intro/intro-about.md
+      file: docs/intro/intro-about.md   # dropdown menu
       children:
         - file: docs/intro/intro0-source.md
         - file: docs/intro/intro1-environment.md
@@ -16,16 +16,16 @@ project:
         - file: docs/intro/daily-workflow.md
     # Advanced Setup
     - title: Advanced Setup
-      file: docs/adv/adv-about.md
+      file: docs/adv/adv-about.md       # dropdown menu
       children:
-        - file: docs/adv/adv-mysql.md
-        - file: docs/adv/adv-sqlalchemy-jupysql.ipynb
-        - file: docs/adv/adv-execute-time.md
-        - file: docs/adv/adv-vscode.ipynb
-        - file: docs/adv/adv-gitverse.md
+        - file: docs/adv/mysql-setup.md
+        - file: docs/adv/sql-in-jupyterlab.ipynb
+        - file: docs/adv/sql-benchmarking.md
+        - file: docs/adv/vscode-vs-jupyterlab.ipynb
+        - file: docs/adv/gitverse-vs-github.md
     # Chapters
     - title: Главы
-      file: docs/chapters/ch-about.md
+      file: docs/chapters/ch-about.md   # dropdown menu
       children:
         - title: Глава 2. Создание и наполнение базы данных
           file: docs/chapters/ch02.ipynb
@@ -55,7 +55,7 @@ project:
           file: docs/chapters/sql-index.ipynb
     # Appendix
     - title: Appendix
-      file: docs/appx/appx-about.md
+      file: docs/appx/appx-about.md     # dropdown menu
       children:
         - file: docs/appx/about.md
         - file: docs/appx/sandbox.ipynb
