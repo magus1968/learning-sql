@@ -1,6 +1,6 @@
 ---
 title: About
-label: about
+label: about-summary
 thumbnail: null
 subtitle: SQL Lab in JupyterLab
 # license: CC-BY-4.0
@@ -27,6 +27,7 @@ abbreviations:
     Polars: Мощный аналог Pandas на Rust/Python
 ---
 
+(summary-intro)=
 ## Быстрый старт
 
 | Раздел                                                 | Описание                                                                                                          |
@@ -41,6 +42,7 @@ abbreviations:
 
 ---
 
+(summary-infra)=
 ## Инфраструктура
 
 | Раздел                                                  | Описание                                                                       |
@@ -55,6 +57,7 @@ abbreviations:
 
 ---
 
+(summary-chapters)=
 ## Главы
 
 :::{div}

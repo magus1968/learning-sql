@@ -1,11 +1,11 @@
 version: 1
 project:
   toc:
-    # Главная страница
-    - file: docs/intro.md               # the landing page
+    # The Landing page
+    - file: docs/intro.md
     # Get started
     - title: Быстрый старт
-      file: docs/intro/intro-about.md   # dropdown menu
+      file: docs/intro/intro-about.md      # Dropdown menu
       children:
         - file: docs/intro/intro0-source.md
         - file: docs/intro/intro1-environment.md
@@ -16,7 +16,7 @@ project:
         - file: docs/intro/daily-workflow.md
     # Advanced Setup
     - title: Advanced Setup
-      file: docs/adv/adv-about.md       # dropdown menu
+      file: docs/adv/adv-about.md          # Dropdown menu
       children:
         - file: docs/adv/mysql-setup.md
         - file: docs/adv/sql-in-jupyterlab.ipynb
@@ -25,7 +25,7 @@ project:
         - file: docs/adv/gitverse-vs-github.md
     # Chapters
     - title: Главы
-      file: docs/chapters/ch-about.md   # dropdown menu
+      file: docs/chapters/ch-about.md      # Dropdown menu
       children:
         - title: Глава 2. Создание и наполнение базы данных
           file: docs/chapters/ch02.ipynb
@@ -47,17 +47,17 @@ project:
           file: docs/chapters/ch10.ipynb
         - title: Глава 11. Условная логика
           file: docs/chapters/ch11.ipynb
-        # Схема Sakila
+        # Sakila schema
         - title: Sakila
           file: docs/chapters/sakila.md
-        # Предметный указатель
+        # Subject index
         - title: Index
           file: docs/chapters/sql-index.ipynb
     # Appendix
     - title: Appendix
-      file: docs/appx/appx-about.md     # dropdown menu
+      file: docs/appx/appx-about.md        # Dropdown menu
       children:
-        - file: docs/appx/about.md
-        - file: docs/appx/sandbox.ipynb
-        - file: docs/appx/landingpage.md
+        - file: docs/appx/about-summary.md
+        - file: docs/appx/myst-sandbox.ipynb
+        - file: docs/appx/landingpage.md   # Future amazing landing page
         - file: docs/appx/simulative.ipynb
