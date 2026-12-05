@@ -1,44 +1,36 @@
 ---
-numbering:
-  title:
-    offset: 0
-
-
+title: Landing Page
+label: landingpage
+thumbnail: null
 site:
   hide_outline: true
   hide_toc: true
   hide_title_block: true
-
-no-update-date: true
 ---
-(landingpage)=
-# Create your own landing page
 
 +++ { "kind": "split-image" }
-# Create your landing page
-a great way to welcome your visitors and provide clear directions.
+## Создайте свою стартовую страницу
+отличный способ поприветствовать читателей и сразу задать понятную навигацию.
 
-{button}`Check out the full documentation <https://mystmd.org>`
+{button}`Открыть полную документацию <https://mystmd.org>`
 
-![](../figures/delft.png)
+![](../media/landing.png)
 
 +++
 
+Стартовая (посадочная) страница – это первое, что видит посетитель сайта. Поэтому важно, чтобы она сразу задавала нужное настроение и давала ключевые ориентиры. Как и в бумажной книге, оформление обложки может отличаться от остальных страниц.
 
-
-A landing page is the first page that a visitor of your website will see. Hence, you want to make sure it has the right vibe and contains the right information. As in books, the cover can be set differently than its content. 
-
-In Jupyter Book you have the option to:
-- create a custom [landing page](https://jupyter-book.github.io/example-landing-pages/) using a split image.
-- create sections using [blocks](https://mystmd.org/guide/blocks#blocks)
-- hide [table of contents](https://mystmd.org/guide/website-navigation#hide-the-primary-sidebar)
-- add a [custom footer](https://mystmd.org/guide/website-navigation#style-your-footer).
-- add [cards](https://mystmd.org/guide/dropdowns-cards-and-tabs#cards) in a grid to link to specific pages or other websites.
-
+В Jupyter Book для этого можно:
+- оформить [стартовую страницу](https://jupyter-book.github.io/example-landing-pages/) с разделением экрана (`split-image`);
+- настроить отдельные секции через [блоки контента](https://mystmd.org/guide/blocks#blocks);
+- скрыть [боковое оглавление](https://mystmd.org/guide/website-navigation#hide-the-primary-sidebar);
+- добавить [собственный подвал (footer)](https://mystmd.org/guide/website-navigation#style-your-footer);
+- разместить [карточки](https://mystmd.org/guide/dropdowns-cards-and-tabs#cards) в сетке со ссылками на внутренние страницы или внешние ресурсы.
 
 +++ {"kind": "justified"}
-## Hide outline and table of contents
-To use the full width of the page, you can hide the outline and table of contents by including the following in your index.md (if that is the landing page):
+(hide-outline-and-table-of-contents)=
+## Скрытие правого и левого оглавления
+Чтобы задействовать всю ширину экрана, можно скрыть боковую навигацию, правое оглавление и верхний блок заголовка, добавив в YAML-шапку стартовой страницы (например, `intro.md` или `index.md`):
 
 ```markdown
 ---
@@ -49,104 +41,104 @@ site:
 ---
 ```
 
-As we make use of the [page-last-updated plugin](https://jupyter-book.github.io/myst-plugins/page-last-updated/), we also set `no-update-date: true` to hide the date of the last update.
+*(В оригинальном шаблоне TU Delft также используется плагин [page-last-updated](https://jupyter-book.github.io/myst-plugins/page-last-updated/) и параметр `no-update-date: true` для скрытия даты последнего обновления – в нашем проекте этот плагин не подключён.)*
 +++
 
-## Create specific blocks
-You can create specific blocks which are styled differently. For instance, we used split-image at the top of the page. And `justified` for the [section on hiding the outline and table of contents](#hide-outline-and-table-of-contents). 
+## Создание отдельных блоков
+Вы можете выделять на странице отдельные секции с особым оформлением. Например, в самом верху использован макет `split-image`, а для [раздела про скрытие оглавлений](#hide-outline-and-table-of-contents) – макет `justified`.
 
-To create a *split image* on your landing page, you can use the `split-image` directive. This allows you to have an image on one side and text on the other side. You can customize the content and layout to fit your needs, e.g. include a button that links to some other page or website.
+Чтобы разместить блок *с разделением экрана* на стартовой странице, задаётся тип `split-image`. Он делит область на две части: с одной стороны – изображение, с другой – текст. Содержимое легко настроить под себя – например, добавить кнопку со ссылкой на нужную страницу или внешний сайт:
 
 ```markdown
-
 +++ { "kind": "split-image" }
+## Создайте свою стартовую страницу
+отличный способ поприветствовать читателей и сразу задать понятную навигацию.
 
-# Create your landing page
+{button}`Открыть полную документацию <https://mystmd.org>`
 
-a great way to welcome your visitors and provide clear directions.
-
-{button}`Check out the full documentation <https://mystmd.org>`
-
-![](../figures/delft.png)
+![](../media/landing.png)
 
 +++
 ```
 
-In a similar we used the justified block which creates a block that spans the full width of the screen: 
+Аналогично используется блок `justified`, который растягивает секцию на всю ширину экрана:
+
 ```markdown
 +++ {"kind": "justified"}
 ```
 
-## Cards
+## Карточки
 
-Often cards are used at the landing page to link to specific pages or websites. For instance, using the justified: 
+На стартовых страницах часто размещают карточки со ссылками на разделы книги или внешние сайты – например, внутри широкого блока `justified`:
 
 +++ {"kind": "justified"}
 
-## Get started
+## С чего начать
 
-````{grid} 2
-```{card}
-:header: 📖 Manual
+::::{grid} 1 1 2 2
+:::{card}
+:header: 📖 Документация MyST
 :link: https://mystmd.org/guide
 
-Read the manual where we describe the process of building and publishing a JupyterBook, including the necessary tools and resources.
-```
+Официальное руководство по сборке и публикации проектов в MyST и Jupyter Book 2.0, включая обзор необходимых инструментов.
+:::
 
-```{card}
-:header: ✍ Starterkit
+:::{card}
+:header: ✍ Стартовый набор
 :link: https://tud-jb-os.github.io/starterkit/
 
-A TU Delft starterkit to help you get started with creating your own JupyterBook
-```
+Стартовый шаблон от TU Delft, помогающий быстро развернуть собственный сайт на базе Jupyter Book.
+:::
 
-
-```{card}
+:::{card}
 :header: 📈 Jupyter Book
 :link: https://jupyterbook.org/
 
-See the official Jupyter Book documentation for more information on how to use Jupyter Book and its features.
-```
+Основная документация Jupyter Book с описанием возможностей и примерами настройки.
+:::
 
-
-```{card}
-:header: 🌅 Gallery
+:::{card}
+:header: 🌅 Галерея проектов
 :link: https://jupyterbook.org/gallery/
 
-See the collection of interactive textbooks published 
-```
-
-````
+Подборка интерактивных учебников и сайтов, опубликованных сообществом.
+:::
+::::
 
 +++
 
 +++ {"kind": "justified"}
-## Gallery of landing pages
-Below is a selection of landing pages created by the Jupyter Book community. You can use these for inspiration when creating your own landing page.
+## Галерея стартовых страниц
+Ниже собраны примеры стартовых страниц, созданных сообществом Jupyter Book – их можно использовать как ориентир при оформлении собственной главной страницы.
 
-````{grid} 2
-```{card}
+::::{grid} 1 1 2 2
+:::{card}
 :header: mystmd
 :link: https://mystmd.org/
 
-The official documentation of MyST
-```
-```{card}
+Официальная документация движка MyST.
+:::
+
+:::{card}
 :header: Jupyter Book
 :link: https://jupyterbook.org/
 
-The official documentation of Jupyter Book
-```
-```{card}
-:header: personal website
-:link: https://polslab.tnw.tudelft.nl
+Официальная документация Jupyter Book.
+:::
 
-A personal website
-```
-```{card}
-:header: Educational book
+:::{card}
+:header: Личный сайт
+:link: https://jupyter-book.github.io/workshop-template/landingpage/
+
+Пример персонального сайта исследователя.
+:::
+
+:::{card}
+:header: Учебная книга
 :link: https://topocondmat.org/
 
-Landing page of an educational book.
-```
-````
+Стартовая страница интерактивного онлайн-учебника.
+:::
+::::
+
++++
