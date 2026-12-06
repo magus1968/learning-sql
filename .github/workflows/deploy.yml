@@ -1,25 +1,25 @@
-# This file was created automatically with `jupyter-book init --gh-pages` 🪄 💚
-# Ensure your GitHub Pages settings for this repository are set to deploy with **GitHub Actions**.
+# Воркфлоу деплоя (на базе шаблона `jupyter book init --gh-pages`)
+# В настройках GitHub Pages выбрать источник публикации: **GitHub Actions**
 
 name: Jupyter Book (via myst) GitHub Pages Deploy
 on:
   push:
-    # Runs on pushes targeting the default branch
+    # Запуск при отправке изменений в основную ветку
     branches: [main]
-  workflow_dispatch: # Позволяет запускать деплой вручную кнопкой в Actions
+  workflow_dispatch: # Позволяет запускать деплой вручную кнопкой на вкладке Actions
 
 env:
-  # `BASE_URL` determines, relative to the root of the domain, the URL that your site is served from.
+  # Путь к сайту относительно корня домена (имя репозитория)
   BASE_URL: /${{ github.event.repository.name }}
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+# Права токена GITHUB_TOKEN для чтения кода и публикации на Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+# Один деплой за раз:
+# лишние запуски в очереди пропускаются, но уже начатая публикация не отменяется
 concurrency:
   group: 'pages'
   cancel-in-progress: false

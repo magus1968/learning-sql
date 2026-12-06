@@ -150,131 +150,21 @@ I am a book about ... something!
 
 То настройка конфигурации `myst.yml` рассматривается во многих разделах: [Initialise a project](https://jupyterbook.org/stable/get-started/init/), [Build a website](https://jupyterbook.org/stable/get-started/build-websites/), [Get started with websites](https://jupyterbook.org/stable/build-and-publish/website/#configure-site-and-page-options), [Web Navigation, Structure, and Menus](https://mystmd.org/guide/website-navigation#website-layout), [Website Themes & Templates](https://mystmd.org/guide/website-templates#change-site-templates), [Content frontmatter options](https://mystmd.org/guide/frontmatter) и точно где-то ещё.
 
-Но свои шаблоны-заготовки выложу.
+Мои файлы на текущий момент выглядят так:
 :::
 
-:::{code} yaml
+
+:::{literalinclude} ../../myst.yml
 :label: project-myst-yml
 :filename: myst.yml
-
-# See docs at: https://mystmd.org/guide/frontmatter
-version: 1
-project:
-  id: 4da9cb15-177c-41f5-8c4e-6a24b4e87eab
-  title: SQL Lab в JupyterLab     # An example Jupyter Book
-  # description: A collection of files that build up a book
-  # keywords:   # убрал, чтобы не отображались в `abstract`
-    # - jupyter-book
-    # - data-science
-    # - sql
-    # - something-else
-  authors:
-    - name: Jo the Jovyan
-    - name: Planet Jupyter
-  github: captain-jupyter/my-book
-  # plugins: []
-
-  # Файл оглавления – внешний (отдельный)
-  extends:
-  - toc.yml                   # table of contents
-
-site:
-  # template: article-theme
-  # template: book-theme
-  # —— Шаблон темы: ——
-  # 19.11.2026 после выпуска масштабного обновления `myst-theme 2.0.0` зафиксировал
-  #    стабильную версию темы 1.4.1 (в репозитории соответствует слепку `23f2df5`):
-  template: https://github.com/myst-templates/book-theme/archive/23f2df5.zip
-  # Кнопка в верхней панели сайта
-  # actions:
-    # - title: Портфолио
-      # url: https://magus1968.github.io/Portfolio/
-  # title:
-  options:
-    favicon: assets/site_logo.png # favicon.ico
-    logo: assets/site_logo.png
-    logo_text: SQL Lab в JupyterLab
-  # —— Навигация: ——
-  #    ссылки – это веб-путь (URL-маршрут) внутри сгенерированного сайта
-  #   `/website-metadata`, а не физический путь к файлу `/path/to/document`
-  # nav:
-    # - title: About
-    #   url: /about
-    # - title: Быстрый старт
-    #   children:
-    #   - title: Исходные данные
-    #     url: /intro0-source
-    #   - title: Настройка рабочего пространства
-    #     url: /intro1-environment
-  # domains: []
+:end-at: url: /about-summary
 :::
 
-:::{code} yaml
+
+
+:::{literalinclude} ../../toc.yml
 :label: project-toc-yml
 :filename: toc.yml
-
-version: 1
-project:
-  toc:
-    # Главная страница
-    - file: docs/intro.md               # the landing page
-    # Get started
-    - title: Быстрый старт
-      file: docs/intro/intro-about.md   # dropdown menu
-      children:
-        - file: docs/intro/intro0-source.md
-        - file: docs/intro/intro1-environment.md
-        - file: docs/intro/intro2-project.md
-        - file: docs/intro/intro3-start.md
-        - file: docs/intro/intro4-git.md
-        - file: docs/intro/intro5-deploy.md
-        - file: docs/intro/daily-workflow.md
-    # Advanced Setup
-    - title: Advanced Setup
-      file: docs/adv/adv-about.md       # dropdown menu
-      children:
-        - file: docs/adv/mysql-setup.md
-        - file: docs/adv/sql-in-jupyterlab.ipynb
-        - file: docs/adv/sql-benchmarking.md
-        - file: docs/adv/vscode-vs-jupyterlab.ipynb
-        - file: docs/adv/gitverse-vs-github.md
-    # Chapters
-    - title: Главы
-      file: docs/chapters/ch-about.md   # dropdown menu
-      children:
-        - title: Глава 2. Создание и наполнение базы данных
-          file: docs/chapters/ch02.ipynb
-        - title: Глава 3. Запросы
-          file: docs/chapters/ch03.ipynb
-        - title: Глава 4. Фильтрация
-          file: docs/chapters/ch04.ipynb
-        - title: Глава 5. Запросы к нескольким таблицам
-          file: docs/chapters/ch05.ipynb
-        - title: Глава 6. Работа с множествами
-          file: docs/chapters/ch06.ipynb
-        - title: Глава 7. Генерация, обработка и преобразование данных
-          file: docs/chapters/ch07.ipynb
-        - title: Глава 8. Группировка и агрегация
-          file: docs/chapters/ch08.ipynb
-        - title: Глава 9. Подзапросы
-          file: docs/chapters/ch09.ipynb
-        - title: Глава 10. Соединения
-          file: docs/chapters/ch10.ipynb
-        - title: Глава 11. Условная логика
-          file: docs/chapters/ch11.ipynb
-        # Схема Sakila
-        - title: Sakila
-          file: docs/chapters/sakila.md
-        # Предметный указатель
-        - title: Index
-          file: docs/chapters/sql-index.ipynb
-    # Appendix
-    - title: Appendix
-      file: docs/appx/appx-about.md     # dropdown menu
-      children:
-        - file: docs/appx/about.md
-        - file: docs/appx/sandbox.ipynb
-        - file: docs/appx/simulative.ipynb
 :::
 
 ---

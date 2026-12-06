@@ -54,6 +54,11 @@ jupyter book init --gh-pages
 # ? What would you like to call the action? --> deploy.yml
 :::
 
+:::{warning} 
+
+На текущий момент cтандартный файл воркфлоу требует [корректировки](#deploy-yml-fix).
+:::
+
 ---
 
 (deploy-github-push)=
@@ -82,7 +87,7 @@ git push
 ---
 
 (deploy-yml-fix)=
-## Корректировка `deploy.yml`
+## 5.3 Корректировка `deploy.yml`
 
 Стандартный файл воркфлоу, который автоматически генерирует команда `jupyter book init --gh-pages`, со временем устаревает и приводит к сбоям GitHub Actions. Для стабильного деплоя и удобства управления в него были внесены следующие изменения:
 
@@ -108,66 +113,9 @@ git push
 
 ### Новый файл `deploy.yml`
 
-:::{code} yaml
+:::{literalinclude} ../../.github/workflows/deploy.yml
 :label: deploy-yml-updated
 :filename: .github/workflows/deploy.yml
-
-# Воркфлоу деплоя (на базе шаблона `jupyter book init --gh-pages`)
-# В настройках GitHub Pages выбрать источник публикации: GitHub Actions
-
-name: Jupyter Book (via myst) GitHub Pages Deploy
-on:
-  push:
-    # Запуск при отправке изменений в основную ветку
-    branches: [main]
-  workflow_dispatch: # Ручной запуск деплоя кнопкой на вкладке Actions
-
-env:
-  # Путь к сайту относительно корня домена (имя репозитория)
-  BASE_URL: /${{ github.event.repository.name }}
-
-# Права токена GITHUB_TOKEN для чтения кода и публикации на Pages
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-# Один деплой за раз:
-# лишние запуски в очереди пропускаются, но уже начатая публикация не отменяется
-concurrency:
-  group: 'pages'
-  cancel-in-progress: false
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22.x
-      - name: Install Jupyter Book (via myst)
-        run: npm install -g jupyter-book
-      - name: Build HTML Assets
-        run: jupyter-book build --html
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: './_build/html'
-
-  deploy:
-    needs: build
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
 :::
 
 ---

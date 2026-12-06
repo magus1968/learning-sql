@@ -12,19 +12,19 @@ dependencies:
   - jupyterlab-myst=2.7.0
   # Анализ данных и визуализация
   - pandas>=3.0.3
-  # - polars>=1.43.2                       # на современных процессорах с поддержкой AVG
+  # - polars>=1.43.2                    # на современных CPU с поддержкой AVX2
   - numpy>=2.5.1
   - matplotlib>=3.11.0
   - seaborn>=0.13.2
   - scikit-learn>=1.9.0
   # Работа с БД
   - sqlalchemy>=2.0.51
-  - mysql-connector-python>=9.7.0
+  # - mysql-connector-python>=9.7.0   # опционально: драйвер из книги Элис Жао
   - pymysql=1.2.0
   - jupysql=0.11.1
   # Утилиты
   - python-dotenv
   - cryptography
   - pip:
-      - "polars[rtcompat]>=1.43.2"         # и на старых и на современных процессорах
+      - "polars[rtcompat]>=1.43.2"         # и на старых, и на современных CPU
       - "jupyterlab_execute_time>=3.3.0"

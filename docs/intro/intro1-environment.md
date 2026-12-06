@@ -348,41 +348,9 @@ conda env export --no-builds > environment.yml
 
 После создания открываем `environment.yml` (например, в {ref}`VS Code <vscode-install>`) и ... вручную убираем лишнее, корректируем, добавляем комментарии, чтобы получить чистый понятный завершенный вариант, готовый к развертыванию на любом компе:
 
-:::{code} yaml
+:::{literalinclude} ../../environment.yml
 :label: env-yml-file
 :filename: environment.yml
-
-name: ds-book
-channels:
-  - conda-forge
-  - defaults
-dependencies:
-  - python=3.12
-  - pip
-  # Среда разработки
-  - jupyterlab=4.4.7
-  - notebook=7.4.5
-  - jupyter-book=2.1.6
-  - jupyterlab-myst=2.7.0
-  # Анализ данных и визуализация
-  - pandas>=3.0.5
-  # - polars>=1.43.2                    # на современных CPU с поддержкой AVX2
-  - numpy>=2.5.1
-  - matplotlib>=3.11.1
-  - seaborn>=0.13.2
-  - scikit-learn>=1.9.0
-  # Работа с БД
-  - sqlalchemy>=2.0.51
-  # - mysql-connector-python>=9.7.0     # опционально: драйвер из книги Элис Жао
-  - pymysql=1.2.0
-  - jupysql=0.11.1
-  # Утилиты
-  - python-dotenv
-  - cryptography
-  - pip:
-      - "polars[rtcompat]>=1.43.2"         # и на старых и на современных CPU
-      - "jupyterlab_execute_time>=3.3.0"
-
 :::
 
 ---
