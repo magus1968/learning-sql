@@ -63,6 +63,7 @@ abbreviations:
     *ПКМ по скрину &rarr; Открыть картинку в новой вкладке.*
 
 :::{figure} media/mysql-install-00-mysql-installer.png
+:alt: MySQL Installer
 :align: center
 На момент скачивания версия может быть выше, поэтому выберите последнюю версию 8.0.хх из списка и адаптируйте установку к скачанной версии. Либо скачайте используемую в проекте версию 8.0.46 из [архива](https://downloads.mysql.com/archives/installer/)[^3].
 
@@ -88,6 +89,7 @@ abbreviations:
     Как написал выше – все скриншоты убраны в такие раскрывающиеся блоки чтобы **не загромождать** текст, но **была возможность** отобразить и подсмотреть.
 
 :::{figure} media/mysql-install-01-choosing-a-setup-type.png
+:alt: Choosing a Setup Type
 :align: center
 ПКМ по скрину &rarr; Открыть картинку в новой вкладке
 :::
@@ -292,6 +294,7 @@ abbreviations:
 :icon: false
 
 :::{figure} media/mysql-install-11-server-file-permissions.png
+:alt: Server File Permissions
 :align: center
 Место сохранения баз данных: **C:\ProgramData\MySQL\MySQL Server 8.0\Data**
 :::
