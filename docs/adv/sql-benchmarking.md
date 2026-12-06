@@ -40,13 +40,19 @@ abbreviations:
 (exec-time-auto)=
 ## Автозамер: JupyterLab Execute Time
 
-В текущей версии JupySQL класс [`SqlMagic`](https://github.com/ploomber/jupysql/blob/master/doc/api/configuration.md) не содержит встроенного флага для логирования времени выполнения самой СУБД. Однако в [документации](https://jupysql.readthedocs.io/en/latest/howto/benchmarking-time.html) предлагается решение через официальное расширение **`jupyterlab_execute_time`**, которое автоматически отображает время выполнения внизу каждой ячейки:
+В текущей версии JupySQL класс [`SqlMagic`](https://github.com/ploomber/jupysql/blob/master/doc/api/configuration.md) не содержит встроенного флага для логирования времени выполнения самой СУБД. Однако в [документации](https://jupysql.readthedocs.io/en/latest/howto/benchmarking-time.html) предлагается решение через официальное расширение **`jupyterlab_execute_time`**, которое автоматически отображает время выполнения в *подвале*[^a] каждой ячейки:
+
+[^a]: - **В архитектуре JupyterLab**:  \
+    Область под кодовой ячейкой называется **подвал ячейки** или *футер ячейки* (в DOM-дереве это контейнер `.jp-Cell-footer` / `CellFooter`).
+    - **В самом расширении `jupyterlab-execute-time`**:  \
+    Разработчики называют этот элемент `execute time indicator` – **индикатор времени выполнения** (или *индикатор таймингов ячейки*).
 
 :::{figure} media/jupysql-example-code-1240.png
+:alt: Время запуска (2026-11-21 03:36:19) и длительность выполнения (81ms) в подвале ячейки JupyterLab
 :width: 632px
 :align: center
 
-Единственный минус – строка `Last executed` не отображается **на сайте**.
+Единственный минус – индикатор `Last executed` не отображается **на сайте**.
 :::
 
 В [репозитории](https://github.com/deshaw/jupyterlab-execute-time) расширения указано, что плагин можно установить через `conda`. В [истории релизов](https://pypi.org/project/jupyterlab-execute-time/#history) актуальная версия – 3.3.0 от 23 дек. 2025 г.
