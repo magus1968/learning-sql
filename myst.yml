@@ -10,8 +10,7 @@ project:
   #   - name: Alex Smirnov
   #     url: https://magus1968.github.io/Portfolio/
   #     github: magus1968
-  license:
-    content: CC-BY-4.0
+  license: MIT
   references:
     myst-guide: https://mystmd.org/guide
     jb: https://jupyterbook.org/stable

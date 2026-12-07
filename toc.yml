@@ -57,7 +57,8 @@ project:
     - title: Appendix
       file: docs/appx/appx-about.md        # Dropdown menu
       children:
-        - file: docs/appx/about-summary.md
         - file: docs/appx/myst-sandbox.ipynb
         - file: docs/appx/landingpage.md   # Future amazing landing page
+        - file: docs/appx/readme.md
+        - file: docs/appx/about-summary.md
         - file: docs/appx/simulative.ipynb

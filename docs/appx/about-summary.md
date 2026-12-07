@@ -27,6 +27,14 @@ abbreviations:
     Polars: Мощный аналог Pandas на Rust/Python
 ---
 
+:::{warning}
+:class: text-sm
+
+**Временно** оставил в песочнице старую версию about **для экспериментов** с [навигацией](xref:myst-guide/website-navigation#site-navigation).
+
+Ссылки могут быть битыми, содержание устаревшим.
+:::
+
 (summary-intro)=
 ## Быстрый старт
 
