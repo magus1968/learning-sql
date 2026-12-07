@@ -11,6 +11,8 @@ project:
   #     url: https://magus1968.github.io/Portfolio/
   #     github: magus1968
   license: MIT
+  numbering:
+    table: false
   references:
     myst-guide: https://mystmd.org/guide
     jb: https://jupyterbook.org/stable
