@@ -1,4 +1,4 @@
-# SQL & SQLAlchemy in JupyterLab
+# SQL Lab в JupyterLab
 
 :::{figure} media/cover.png
 :align: left
