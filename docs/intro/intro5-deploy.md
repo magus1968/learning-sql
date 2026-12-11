@@ -9,7 +9,7 @@ subject: Technical Portfolio
 # subject: SQL Learning & Tooling
 venue: GitHub & GitVerse Pages
 abstract: |
-  [Публикуем](https://jupyterbook.org/stable/get-started/publish/) книгу Jupyter на **GitHub Pages** с помощью **GitHub Actions**.
+  [Публикуем](xref:jb/get-started/publish) книгу Jupyter на **GitHub Pages** с помощью **GitHub Actions**.
 authors:
   - name: Alex Smirnov
     email: a9455440@gmail.com
@@ -18,29 +18,26 @@ authors:
 date: 2026-07-25
 abbreviations:
     MyST: Markedly Structured Text
-    Jupyter Book: Инструмент сборки статических сайтов
-    JupySQL: Расширение для запуска и подсветки SQL в Jupyter
-    GitHub Pages: Сервис бесплатного хостинга статических сайтов
-    GitHub Actions: Платформа автоматизации рабочих процессов и CI/CD
-    Pandas: Библиотека Python для анализа и обработки данных
-    Polars: Мощный аналог Pandas на Rust/Python
+    Jupyter Book: Build static Web-books
+    JupySQL: Run & highlight SQL in Jupyter
 ---
 
-Для этого необходимо включить [GitHub Pages](https://docs.github.com/ru/pages) и установить в качестве источника [GitHub Actions](https://docs.github.com/ru/actions):
-1.  Открыть репозиторий на сайте **GitHub**.
-2.  В верхнем горизонтальном меню репозитория перейти во вкладку **`Settings`**.
-3.  В левой боковой панели найти раздел **`Code and automation`**.
-4.  Выбрать пункт **`Pages`**.
-5.  В центре экрана найти блок **`Build and deployment`**.
-6.  Внутри этого блока найти выпадающий список под заголовком **`Source`**.  
-   По умолчанию там обычно выбрано _`Deploy from a branch`_.
+(deploy-pages)=
+## 5.1. Включение GitHub Pages
+
+Чтобы GitHub публиковал книгу автоматически, включаем [GitHub Pages](https://docs.github.com/ru/pages) и задаем в качестве источника [GitHub Actions](https://docs.github.com/ru/actions):
+
+1. Открываем репозиторий на сайте GitHub.
+2. В верхнем горизонтальном меню репозитория переходим во вкладку **Settings**.
+3. В левом меню в разделе *Code, planning, and automation* выбираем **Pages**.
+4. В блоке **Build and deployment** в списке *Source* дефолтный `Deploy from a branch` переключаем на `GitHub Actions`.
 
 ---
 
 (deploy-automation)=
-## 5.1. Создание файла автоматизации
+## 5.2. Создание файла автоматизации
 
-Jupyter Book имеет под капотом [команду](https://jupyterbook.org/stable/get-started/publish/), которая сама создает файл автоматизации GitHub Actions `.github/workflows/deploy.yml` для развертывания сайта на GitHub Pages:
+Jupyter Book имеет под капотом [команду](xref:jb/get-started/publish#github-pages), которая сама создает файл автоматизации GitHub Actions `.github/workflows/deploy.yml` для развертывания сайта на GitHub Pages:
 
 :::{code} bash
 # > Git Bash: (ds-book)
@@ -62,7 +59,7 @@ jupyter book init --gh-pages
 ---
 
 (deploy-github-push)=
-## 5.2. Отправка изменений на GitHub
+## 5.3. Отправка изменений на GitHub
 
 Осталось добавить сгенерированный `.github/workflows/deploy.yml` в список отслеживаемых файлов, закоммитить и запушить на GitHub.
 
@@ -87,7 +84,7 @@ git push
 ---
 
 (deploy-yml-fix)=
-## 5.3 Корректировка `deploy.yml`
+## 5.4. Корректировка `deploy.yml`
 
 Стандартный файл воркфлоу, который автоматически генерирует команда `jupyter book init --gh-pages`, со временем устаревает и приводит к сбоям GitHub Actions. Для стабильного деплоя и удобства управления в него были внесены следующие изменения:
 
