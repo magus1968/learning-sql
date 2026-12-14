@@ -77,7 +77,7 @@ You can build all content with: jupyter book build --all
 (project-structure)=
 ## 2.2. Создание структуры проекта
 
-Поскольку репозиторий ещё не инициализирован, по-прежнему можем использовать штатный Проводник Windows.
+Внутри [созданной папки](#env-mkdir) разворачиваем каталоги и базовые файлы любым удобным способом – через Проводник Windows, терминал или VS Code:
 
 :::{code} bash
 :label: project-structure-example
