@@ -4,7 +4,7 @@ label: readme
 thumbnail: null
 subtitle: SQL Lab in JupyterLab
 site:
-  outline_maxdepth: 1
+  outline_maxdepth: 1  # Уровень отображения заголовков в правой панели Н2
 github: https://github.com/magus1968/learning-sql
 subject: Technical Portfolio
 venue: GitHub & GitVerse Pages
