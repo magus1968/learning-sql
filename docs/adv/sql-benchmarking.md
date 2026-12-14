@@ -70,15 +70,20 @@ jupyterlab_execute_time  3.2.0    pyhd8ed1ab_1  conda-forge
 
 То есть разработчики опубликовали версию 3.3.0 на `PyPI`, но до сих пор не обновили рецепт в `conda-forge`, где все еще лежит билд 3.2.0.
 
+::::{div}
+:label: exec-time-pip
 Чтобы установить актуальную версию, придется использовать менеджер `pip`:
 
-```bash
+:::{code} bash
+# Anaconda Prompt | (base) C:\Users\YOUR_USERNAME>
 conda activate ds-book
 
+# Anaconda Prompt | (ds-book) C:\Users\YOUR_USERNAME>
 pip install jupyterlab_execute_time
-```
+:::
 
 Так в итоговом файле зависимостей [environment.yml](#env-yml-file) появляется секция `pip`.
+::::
 
 :::{dropdown} Весьма вероятно
 :open:

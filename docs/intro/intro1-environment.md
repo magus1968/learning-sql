@@ -40,7 +40,7 @@ abbreviations:
 Простое решение: создать новое окружение на базе [Anaconda Metapackage](https://www.anaconda.com/docs/getting-started/advanced-install/install-metapackage) – готового набора популярных библиотек для Data Science, Data Analysis и Machine Learning с идеальной совместимостью версий.
 
 ```{code} bash
-# Anaconda Prompt: (base) C:\Users\YOUR_USERNAME>
+# Anaconda Prompt | (base) C:\Users\YOUR_USERNAME>
 
 # Создаем окружение с базовым набором Anaconda Metapackage
 conda create --name ds-book anaconda
@@ -59,18 +59,21 @@ conda activate ds-book
 ## 1.1. Создание изолированного окружения
 
 ```{code} bash
-# -- Этап 1 -- Anaconda Prompt: (base) C:\Users\YOUR_USERNAME>
-# Создание conda-окружения и установка базовых пакетов
+# ── Этап 1. Создание conda-окружения (ds-book) и установка базовых пакетов ──
 
+# Anaconda Prompt | (base) C:\Users\YOUR_USERNAME>
 conda create --name ds-book -c conda-forge python=3.12 jupyterlab=4.4.7 ^
   notebook=7.4.5 pandas numpy matplotlib seaborn scikit-learn ^
   python-dotenv cryptography sqlalchemy -y
 
+# ────────────────────────────────────────────────────────────────────────── #
 # Python -- 3.12 стабильный релиз из сбалансированного Anaconda Distribution
 # Jupyter Lab -- 4.4.7 для совместимости с расширением `jupyterlab_myst`
 # Jupyter Notebook -- 7.4.5 синхронизирован с базой JupyterLab 4.
+# ────────────────────────────────────────────────────────────────────────── #
 
 conda activate ds-book
+# Anaconda Prompt | (ds-book) C:\Users\YOUR_USERNAME>
 ```
 
 % ::::{div}
@@ -105,9 +108,9 @@ conda activate ds-book
 ## 1.2. Установка инструментов верстки и коннекторов БД
 
 ```{code} bash
-# -- Этап 2 -- Anaconda Prompt: (ds-book) C:\Users\YOUR_USERNAME>
-# Установка в conda инструментов верстки и коннекторов БД
+# ── Этап 2: Установка в conda инструментов верстки и коннекторов БД ──
 
+# Anaconda Prompt | (ds-book) C:\Users\YOUR_USERNAME>
 conda install -c conda-forge jupyter-book pymysql jupysql jupyterlab-myst
 ```
 
@@ -129,7 +132,7 @@ conda install -c conda-forge jupyter-book pymysql jupysql jupyterlab-myst
 Если захотите воспроизвести этот пример позже, драйвер ставится отдельной командой:
 
 ```bash
-# Anaconda Prompt: (base) C:\Users\YOUR_USERNAME>
+# Anaconda Prompt | (base) C:\Users\YOUR_USERNAME>
 
 conda install -n ds-book -c conda-forge mysql-connector-python
 ```
@@ -138,7 +141,7 @@ conda install -n ds-book -c conda-forge mysql-connector-python
 
 :::{note} `jupyterlab_execute_time`
 
-Для автоматического вывода времени выполнения SQL-запросов в проекте используется интерфейсный плагин `jupyterlab_execute_time`. Из-за отставания версий в репозитории `conda-forge` плагин устанавливается через `pip`.
+Для автоматического вывода времени выполнения SQL-запросов в проекте используется интерфейсный плагин `jupyterlab_execute_time`. Из-за отставания версий в репозитории `conda-forge` плагин [устанавливается через `pip`](#exec-time-pip).
 
 Подробный разбор причин такого решения, сравнение с магической командой `%%time` и особенности отображения таймингов в Jupyter Book вынес в отдельный раздел [Бенчмаркинг SQL-запросов](#exec-time-auto).
 :::
@@ -159,7 +162,7 @@ conda install -n ds-book -c conda-forge mysql-connector-python
 Из [официальной документации](https://docs.pola.rs/user-guide/installation/) установка производится через менеджер `pip`. 
 
 ```bash
-# Anaconda Prompt: (ds-book) C:\Users\YOUR_USERNAME>
+# Anaconda Prompt | (ds-book) C:\Users\YOUR_USERNAME>
 
 # На современных CPU с поддержкой AVX2
 pip install polars
@@ -193,7 +196,7 @@ pip install polars[rtcompat]
 Окружение проекта строим на Conda. Чтобы выяснить возможность установки пакетов через `conda`, проверим их доступность в репозиториях.
 
 ```bash
-# Anaconda Prompt: (base) C:\Users\YOUR_USERNAME>
+# Anaconda Prompt | (base) C:\Users\YOUR_USERNAME>
 
 conda search -c conda-forge -c defaults polars
 Loading channels: done
@@ -212,7 +215,7 @@ polars                  1.44.2   pyh3138b34_0      conda-forge
 А вот на _старом_ ПК (без AVX2) устанавливать `polars[rtcompat]` придется через `pip`.
 
 ```bash
-# Anaconda Prompt: (base) C:\Users\YOUR_USERNAME>
+# Anaconda Prompt | (base) C:\Users\YOUR_USERNAME>
 
 conda search -c conda-forge -c defaults polars-runtime-compat
 Loading channels: done
@@ -250,8 +253,8 @@ polars-runtime-compat   1.44.2   py314h47234b9_0   conda-forge
 Поэтому при сборке окружения вручную, итоговый Этап 3 представляет два варианта _на выбор_:
 
 ```bash
-# -- Этап 3 -- Установка Polars
-# Anaconda Prompt: C:\Users\YOUR_USERNAME>
+# ── Этап 3. Установка Polars ── 
+# Anaconda Prompt | C:\Users\YOUR_USERNAME>
 
 # Вариант 1: на любых CPU -- Универсальный установщик через `pip`
 # (ds-book)
@@ -277,23 +280,23 @@ conda install -n ds-book --override-channels -c conda-forge polars
 - на ПК с современным CPU работает чистый `polars` из `conda`;
 - на старом ПК – универсальный `polars[rtcompat]` из `pip`.
 
-Чтобы убедиться, что ядро видит библиотеку и не падает:
+Чтобы убедиться, что библиотека установлена корректно и не уронит ядро, разумно заранее проверить ее импорт в терминале и/или в тестовой ячейке JupyterLab:
 
-```bash
-# Проверить импорт внутри терминала Python
+:::{code} python
+# Anaconda Prompt | (ds-book) | Python
 python
 >>> import polars as pl
 >>> print(pl.__version__)
 1.43.2
 >>> exit()
-```
+:::
 
-```python
-# Проверить импорт в ячейке Jupyter Lab
+:::{code} python
+# JupyterLab (ячейка) | (ds-book)
 import polars as pl
 print(pl.__version__)
 # 1.43.2
-```
+:::
 
 :::{important} Вердикт
 
@@ -331,7 +334,7 @@ print(pl.__version__)
 
 :::{code} bash
 :label: env-mkdir
-# Anaconda Prompt: (ds-book) C:\Users\YOUR_USERNAME>
+# Anaconda Prompt | (ds-book) C:\Users\YOUR_USERNAME>
 
 C:\Users\YOUR_USERNAME>D:   # перейти на датадиск
 D:\>cd GitHub\Books         # перейти в родительскую папку проекта
@@ -343,7 +346,7 @@ mkdir Learning-SQL && cd Learning-SQL
 Наконец, готовы создать _волшебный_ файл, в котором будут зафиксированы все зависимости созданного нами окружения. Создадим его, находясь в нашем окружении _(об этом подсказывает в скобках имя окружения (ds-book) перед текстом командной строки)_:
 
 ```bash
-# Anaconda Prompt: (ds-book) D:\GitHub\Books\Learning-SQL>
+# Anaconda Prompt | (ds-book) D:\GitHub\Books\Learning-SQL>
 
 conda env export --no-builds > environment.yml
 ```
