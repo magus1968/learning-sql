@@ -22,6 +22,8 @@ abbreviations:
     JupySQL: Run & highlight SQL in Jupyter
     Pandas: Библиотека Python для анализа и обработки данных
     Polars: Мощный аналог Pandas на Rust/Python
+# numbering:       # можно убрать локально (сделал глобально в myst.yml`)
+#   code: false    # убираем вывод `Program №:` при использовании `:caption:` в `:::{code}`
 ---
 
 (project-init)=
@@ -29,16 +31,25 @@ abbreviations:
 
 _[Инициализируем](https://jupyterbook.org/stable/get-started/init/) Jupyter Book **БЕЗ** запуска локального веб-сервера_
 
-```{code} bash
-# Anaconda Prompt: (ds-book) D:\GitHub\Books\Learning-SQL>
+:::{code} bash
+# Anaconda Prompt | (ds-book): D:\GitHub\Books\Learning-SQL>
 
 jupyter book init
-# Would you like to run jupyter book start now?" – Отвечаем `n`
-```
+:::
 
-:::{note .simple .dropdown icon=false open=false} Команда `init` спросит, хотим ли запустить локальный веб-сервер для отображения проекта. Выходим из программы, нажав {kbd}`n` и {kbd}`Enter` поскольку контента для просмотра у нас пока нет!
+:::{code} bash
+# Anaconda Prompt (result)
 
-```sh
+? Would you like to run jupyter book start now?    # отвечаем `n`
+:::
+
+::::{dropdown} jupyter book init
+:class: text-sm
+:open: true
+
+Команда `init` спросит, хотим ли запустить локальный веб-сервер для отображения проекта. Выходим из программы, нажав {kbd}`n` и {kbd}`Enter` поскольку контента для просмотра у нас пока нет!
+
+:::{code} bash
 (ds-book) D:\GitHub\Books\Learning-SQL>jupyter book init
 building myst-cli session with API URL: https://api.mystmd.org
 
@@ -53,12 +64,13 @@ You can use Jupyter Book (via myst) to:
 Learn more about this CLI and MyST Markdown at: https://jupyterbook.org/stable
 
 💾 Writing new project and site config file: myst.yml
-? Would you like to run jupyter book start now? No
+? Would you like to run jupyter book start now? No    # отвечаем `n`
 
-You can start the Jupyter Book (via myst) web server later with: jupyter book start
+You can start Jupyter Book (via myst) web server later with: jupyter book start
 You can build all content with: jupyter book build --all
-```
+
 :::
+::::
 
 ---
 
@@ -67,31 +79,31 @@ You can build all content with: jupyter book build --all
 
 Поскольку репозиторий ещё не инициализирован, по-прежнему можем использовать штатный Проводник Windows.
 
-   ```text
-   # Пример структуры
+:::{code} bash
+:label: project-structure-example
+:caption: Пример структуры
 
-   Learning-SQL/
-   ├── .github/               # деплой в GitHub: создается автоматически
-   │   └── workflows/         # командой `jupyter book init --gh-pages`
-   │       └── deploy.yml
-   ├── docs/
-   │   ├── ch/                # сюда из корня docs/ можно убрать главы
-   │   ├── data/              # датасеты
-   │   ├── intro/             # файлы Get Started
-   │   ├── media/             # скриншоты
-   │   ├── ch02.ipynb         # глава 2
-   │   ├── ch03.ipynb         # глава 3
-   │   └── intro.md           # introduction
-   ├── helpers/
-   │   └── db_connect.py      # cюда можем написать логику подключения к БД
-   ├── notebooks/             # папка для черновиков (игнорируется Git)
-   ├── schemas/               # например для схем sakila: .mwb .pbix etc.
-   ├── .gitignore
-   ├── LICENSE                # MIT
-   ├── myst.yml               # конфигурационный файл
-   ├── README.md
-   └── toc.yml                # файл содержания (table of contents)
-   ```
+Learning-SQL/
+   │
+   ├── assets/                # графика (логотип, иконка сайта)
+   ├── docs/                  # контент сайта
+   │   ├── adv/                   # раздел 'Advanced Setup'
+   │   ├── appx/                  # песочница 'MyST Sandbox'
+   │   ├── chapters/              # конспект книги
+   │   │   ├── media/                 # иллюстрации к главам
+   │   │   ├── ch02.ipynb             # глава 2
+   │   │   ├── ch03.ipynb             # глава 3
+   │   │   └── ...
+   │   ├── intro/                 # раздел 'Быстрый старт'
+   │   ├── media/                 # иллюстрации для главной страницы
+   │   └── intro.md               # главная страница (landing page)
+   ├── plugins/               # сторонние плагины
+   ├── .gitignore             # исключения для Git
+   ├── LICENSE                # лицензия MIT
+   ├── myst.yml               # конфигурация проекта (настройка сайта)
+   ├── README.md              # описание репозитория
+   └── toc.yml                # оглавление (содержание) сайта
+:::
 
 ---
 
@@ -102,7 +114,7 @@ You can build all content with: jupyter book build --all
 Однако, чтобы не засорять корневую директорию диска временными файлами Jupyter, рекомендуется запускать **Jupyter Lab** в папке проекта
 
 :::{code} bash
-# Anaconda Prompt: (ds-book) D:\GitHub\Books\Learning-SQL>
+# Anaconda Prompt | (ds-book): D:\GitHub\Books\Learning-SQL>
 
 jupyter lab
 :::
@@ -150,7 +162,10 @@ I am a book about ... something!
 
 То настройка конфигурации `myst.yml` рассматривается во многих разделах: [Initialise a project](https://jupyterbook.org/stable/get-started/init/), [Build a website](https://jupyterbook.org/stable/get-started/build-websites/), [Get started with websites](https://jupyterbook.org/stable/build-and-publish/website/#configure-site-and-page-options), [Web Navigation, Structure, and Menus](https://mystmd.org/guide/website-navigation#website-layout), [Website Themes & Templates](https://mystmd.org/guide/website-templates#change-site-templates), [Content frontmatter options](https://mystmd.org/guide/frontmatter) и точно где-то ещё.
 
-Мои файлы на текущий момент выглядят так:
+Мои файлы на текущий момент выглядят так[^gitignore]:
+
+[^gitignore]: Автоматически подгружаются на сайт с помощью директивы [`literalinclude`](xref:myst-guide#docs:literalinclude) прямо из репозитория.
+
 :::
 
 
