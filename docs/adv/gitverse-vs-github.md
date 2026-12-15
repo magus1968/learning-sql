@@ -68,27 +68,25 @@ _Применяем "паранойя-режим": изолированные к
 
 Запускаем в Git Bash команду генерации. Чтобы не затереть старый ключ от GitHub – _явно_ укажем новое имя файла `id_ed25519_verse`:
 
-```bash
+:::{code} bash
 # -- Здесь и далее команды выполняем в Git Bash --
-#  Git Bash: <YOUR_USERNAME>@<COMPUTER> MINGW64 ~
-
+#  Git Bash | <YOUR_USERNAME>@<COMPUTER> MINGW64 ~
 
 ssh-keygen -t ed25519 -C "your_email@example.com" -f ~/.ssh/id_ed25519_verse
+:::
 
-# Вместо `your_email@example.com` пишем почту, привязанную к GitVerse
-# На оба вопроса про `passphrase` жмем Enter
-```
-::::{div}
+- Вместо `your_email@example.com` пишем почту, привязанную к GitVerse
+- На оба вопроса про `passphrase` жмем Enter
+
+:::{warning} Флаг `-f` (от англ. _`file`_)
 :class: text-sm
 
-:::{warning .simple .dropdown icon=false open=true} Флаг `-f` (от англ. _`file`_)
 Задает путь и имя файла для сохраняемых ключей.
 
 Если не указать этот флаг, утилита _ssh-keygen_ по умолчанию попытается сохранить ключ по стандартному пути. Для алгоритма `ed25519` это `~/.ssh/id_ed25519`.
 
 Поскольку уже создан дефолтный ключ для GitHub с таким же именем, генерация без флага `-f` приведет к перезаписи старого ключа, из-за чего доступ к GitHub сломается.
 :::
-::::
 
 В папке `~/.ssh/` появятся два файла:
 - закрытый ключ `id_ed25519_verse`;
@@ -133,7 +131,7 @@ Host gitverse.ru
     IdentitiesOnly yes
 :::
 
-Лучше использовать команду для терминала, которая создаст файл `config` сразу в правильном месте, без расширения и сразу запишет туда нужные настройки:
+Или использовать команду для терминала, которая создаст файл `config` сразу в нужном месте, без расширения и запишет туда нужные настройки:
 
 ```bash
 cat << 'EOF' > ~/.ssh/config
@@ -153,11 +151,11 @@ Host gitverse.ru
 EOF
 ```
 
-:::{note} Если в будущем захотим добавить в *config* третий сервис
-:class: dropdown
-:open: true
-:icon: true
-НHапример, GitLab и решим воспользоваться этой же командой, символ `>` затрет настройки для GitHub и GitVerse. Для безопасного добавления (дозаписи) в конец существующего файла используем оператор `>>`:
+:::{dropdown} Если в будущем захотим добавить в *config* третий сервис
+:class: text-sm
+:open: false
+
+Например, **GitLab** и решим воспользоваться этой же командой, символ `>` затрет настройки для GitHub и GitVerse. Для безопасного добавления (дозаписи) в конец существующего файла используем оператор `>>`:
 
 ```bash
 cat << 'EOF' >> ~/.ssh/config
@@ -207,42 +205,44 @@ _Если всё настроено верно, GitVerse узнает нас, п
 (gitverse-remote-add)=
 ### Связываем локальный репозиторий с GitVerse
 
-В стандартном шаблоне подсказки (_бойлерплейт_) для новых репозиториев GitVerse выведет сообщение, ориентируясь на _старый_ стандарт Git, в котором ветка по умолчанию называлась `master`:
+В стандартном шаблоне подсказки (_бойлерплейт_) для новых репозиториев GitVerse выведет сообщение[^real-user-repo-name], ориентируясь на _старый_ стандарт Git, в котором ветка по умолчанию называлась `master`:
 
-```bash
+[^real-user-repo-name]: Вместо плейсхолдеров `<your-username>` и `<repo-name>` использую для наглядности реальные `alexey-sm` и `learning-sql`. 
+
+:::{code} bash
 Отправка существующего репозитория из командной строки
 
  git remote add origin git@gitverse.ru:alexey-sm/learning-sql.git
  git branch -M master
  git push -u origin master
- 
-# Чтобы наглядно показать далее вывод команды `git remote -v`
-# умышленно использую реальные данные вместо <плейсхолдеров>
-# `alexey-sm` вместо <your-username>
-# `learning-sql` вместо <repo-name>
-```
+:::
 
-Полностью _**игнорируем**_ шаблонную инструкцию на сайте GitVerse и выполняем команды для нашей ветки `main`.
+:::{warning}
+Полностью **игнорируем** шаблонную инструкцию на сайте GitVerse и выполняем команды для нашей ветки `main`:
+:::
 
-Открываем терминал в _**папке локального проекта**_ и добавляем удаленный репозиторий GitVerse по SSH под новым именем `verse`:
+Открываем терминал в _**папке локального проекта**_ и добавляем удаленный репозиторий GitVerse по SSH под новым именем `verse`[^git-remote-add-verse]:
 
-```bash
+[^git-remote-add-verse]: SSH-клиент автоматически подставит нужный ключ, как только увидит домен `gitverse.ru`.
+
+:::{code} bash
 git remote add verse git@gitverse.ru:alexey-sm/learning-sql.git
-
-# SSH-клиент автоматически подставит нужный ключ,
-# как только увидит домен `gitverse.ru`
-```
+:::
 
 Чтобы проверить, что все привязалось правильно, вводим команду:
 
-```bash
+:::{code} bash
 git remote -v
+:::
 
-# origin  git@github.com:magus1968/learning-sql.git (fetch)
-# origin  git@github.com:magus1968/learning-sql.git (push)
-# verse   git@gitverse.ru:alexey-sm/learning-sql.git (fetch)
-# verse   git@gitverse.ru:alexey-sm/learning-sql.git (push)
-```
+:::{code} bash
+# Git Bash (result):
+
+origin  git@github.com:magus1968/learning-sql.git (fetch)
+origin  git@github.com:magus1968/learning-sql.git (push)
+verse   git@gitverse.ru:alexey-sm/learning-sql.git (fetch)
+verse   git@gitverse.ru:alexey-sm/learning-sql.git (push)
+:::
 
 _Должны увидеть в списке и `origin` (GitHub), и `verse` (GitVerse)._
 
@@ -253,41 +253,47 @@ _Должны увидеть в списке и `origin` (GitHub), и `verse` (G
 
 Отправляем нашу ветку `main` на GitVerse (вместо предложенной сайтом `master`):
 
-```bash
+:::{code} bash
 git push -u verse main
+:::
 
-# -- Увидим в терминале: --
-# * [new branch]      main -> main
-# branch 'main' set up to track 'verse/main'.
-```
+:::{code} bash
+:label: gitverse-set-track-main
+# Git Bash (result):
+
+* [new branch]      main -> main
+branch 'main' set up to track 'verse/main'.
+:::
 
 Так как репозиторий на GitVerse абсолютно пустой, у него нет предустановленной главной ветки.  Как только выполним первый пуш `git push -u verse main`, GitVerse примет нашу ветку `main`. Поскольку она окажется первой и единственной веткой в репозитории, **платформа автоматически сделает её главной (Default branch)**.
 
-```bash
-# Если в будущем планируем несколько веток, используем
+::::{dropdown} Если в будущем планируем несколько веток
+:class:
 
+:::{code} bash
 git push -u verse --all
-```
+:::
+::::
 
 ---
 
 (gitverse-restore-origin)=
 ### Возвращаем основным сервисом GitHub
 
-Из-за того, что в предыдущем шаге использовали флаг `-u`, наша локальная ветка `main` теперь считает своим основным (_дефолтным_) направлением GitVerse (`verse`):
+Из-за того, что в предыдущем шаге использовали флаг `-u`, наша локальная ветка `main` теперь считает своим дефолтным направлением GitVerse ([`verse`](#gitverse-set-track-main)):
 
-```bash
-# branch 'main' set up to track 'verse/main'.
-```
+Чтобы вернуть привязку обратно – чтобы при вводе короткой команды `git push` без аргументов код улетал на GitHub, выполним простую команду, :
 
-Чтобы основным сервисом оставался **GitHub** (чтобы при вводе короткой команды `git push` без аргументов код улетал именно на GitHub), выполним в терминале одну простую команду, чтобы вернуть привязку обратно:
-
-```bash
+:::{code} bash
 git push -u origin main
+:::
 
-# branch 'main' set up to track 'origin/main'.
-# Everything up-to-date
-```
+:::{code} bash
+# Git Bash (result):
+
+branch 'main' set up to track 'origin/main'.
+Everything up-to-date
+:::
 
 ---
 
@@ -297,11 +303,9 @@ git push -u origin main
 Работаем с кодом, делаем коммиты как обычно.
 
 ```bash
-# Чтобы отправить изменения на `GitHub` (основной):
-git push
+git push          # отправить изменения на `GitHub` (основной)
 
-# Чтобы отправить изменения на `GitVerse` (зеркало):
-git push verse
+git push verse    # отправить изменения на `GitVerse` (зеркало)
 ```
 
 _Если привычнее, вместо короткого `git push` можно отправить `git push origin`_
@@ -357,7 +361,7 @@ Learning-SQL/
    - В поле **Источник** выбрать значение **Воркфлоу** (Workflow).
 3. Перейти в **Настройки** –> **Репозиторий** –> **CI/CD**:
    - Установить переключатель на опцию
-   ```yaml
+   ```text
    Использовать конфигурацию из .gitverse/workflows.
    При наличии .gitverse и .github, использовать .gitverse
    ```
