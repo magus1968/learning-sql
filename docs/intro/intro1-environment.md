@@ -3,6 +3,8 @@ title: 1. Настройка рабочего пространства
 label: intro1-environment
 thumbnail: null
 subtitle: SQL Lab in JupyterLab
+site:
+  outline_maxdepth: 1
 # license: CC-BY-4.0
 github: https://github.com/magus1968/learning-sql
 subject: Technical Portfolio
@@ -18,7 +20,7 @@ authors:
 date: 2026-07-23
 abbreviations:
     MyST: Markedly Structured Text
-    Jupyter Book: Инструмент сборки статических сайтов
+    Jupyter Book: Генератор статических сайтов
     JupySQL: Расширение для запуска и подсветки SQL в Jupyter
     GitHub: Платформа хостинга репозиториев и совместной разработки
     GitHub Pages: Сервис бесплатного хостинга статических сайтов
@@ -27,7 +29,7 @@ abbreviations:
     Polars: Мощный аналог Pandas на Rust/Python
 ---
 
-Забегая вперед, отмечу, что для быстрого воспроизведения окружения файл зависимостей {ref}`environment.yml <env-yml-file>` в итоге создан. Но, во-первых, на старте его не было, а во-вторых, это гайд как создать с нуля. Поехали.
+Забегая вперед, отмечу, что для быстрого воспроизведения окружения файл зависимостей [`environment.yml`](#env-yml-file) в итоге создан. Но, во-первых, на старте его не было, а во-вторых, это гайд как создать с нуля. Поехали.
 
 :::{attention} Внимание
 :class: simple
@@ -39,7 +41,7 @@ abbreviations:
 
 Простое решение: создать новое окружение на базе [Anaconda Metapackage](https://www.anaconda.com/docs/getting-started/advanced-install/install-metapackage) – готового набора популярных библиотек для Data Science, Data Analysis и Machine Learning с идеальной совместимостью версий.
 
-```{code} bash
+:::{code} bash
 # Anaconda Prompt | (base) C:\Users\YOUR_USERNAME>
 
 # Создаем окружение с базовым набором Anaconda Metapackage
@@ -47,99 +49,139 @@ conda create --name ds-book anaconda
 
 # Активируем его
 conda activate ds-book
-```
+:::
 
 Этот путь был выбран на старте, чтобы _не заморачиваться_ потом с доустановкой необходимых пакетов и исправлением возможных конфликтов зависимостей.
 
----
+::::{dropdown} Служебный комментарий в примерах кода
+:class: text-sm
+:open: true
+
+:::{code} bash
+# Anaconda Prompt | (base) C:\Users\YOUR_USERNAME>
+:::
+
+- `Anaconda Prompt` – терминал, в котором запускается команда;
+- `(base)` – активное окружение[^active-env] Conda;
+- `C:\Users\YOUR_USERNAME>` – текущее расположение (путь к папке на компьютере)
+::::
+
+[^active-env]: Базовое окружение `(base)` в терминале не отображается – указываем, чтобы однозначно понимать в каком окружении запускаем команду.
 
 Однако, оказавшись за _стареньким_ дачным компом с нестабильным мобильным интернетом оказалось, что этот путь невозможен. Пришлось _почерепить_ что действительно может понадобиться и разбил задачу на три этапа.
 
 (env-create)=
 ## 1.1. Создание изолированного окружения
 
-```{code} bash
-# ── Этап 1. Создание conda-окружения (ds-book) и установка базовых пакетов ──
+Создадим conda-окружение `(ds-book)`[^name-env] и сразу установим базовые пакеты:
 
+[^name-env]: Использую имя окружения своего проекта – вы можете использовать такое же или задать любое другое свое.
+
+:::{code} bash
+# Anaconda Prompt | (base) C:\Users\YOUR_USERNAME>
+conda create --name ds-book -c conda-forge python=3.12 jupyterlab=4.4.7 ^
+  pandas sqlalchemy -y
+:::
+
+:::{table} Таблица 1.1.1. **Базовые пакеты**
+
+| Пакет              | Версия в проекте | Назначение                                                                   |
+| ------------------ | ---------------- | ---------------------------------------------------------------------------- |
+| `python=3.12`      | 3.12.13          | Ядро языка программирования                                                  |
+| `jupyterlab=4.4.7` | 4.4.7            | Интерактивная среда разработки                                               |
+| `pandas`           | 3.0.5            | Классический анализ данных. Базовый инструмент обработки таблиц (DataFrames) |
+| `sqlalchemy`       | 2.0.51           | Универсальный ORM-мост между Python и реляционными БД                        |
+:::
+
+:::{important} Фиксированные версии
+:class: text-sm
+
+- `python=3.12` – стабильный релиз из сбалансированного [Anaconda Distribution](https://www.anaconda.com/download).
+- `jupyterlab=4.4.7` – для совместимости с расширением `jupyterlab_myst`.
+
+*Символ* `^` *используется в Anaconda Prompt для переноса строки.*
+:::
+
+::::{dropdown} Опционально
+:class: text-sm
+:open: true
+
+Для **личных экспериментов** с данными и последующей настройки безопасного подключения к MySQL я сразу установил дополнительные пакеты. Для прохождения глав и выполнения SQL-запросов они не нужны, поэтому в [`environment.yml`](#env-yml-file) закомментированы.
+
+:::{table} Таблица 1.1.2. **Опциональные пакеты**
+
+| Пакет              | Версия в проекте | Назначение                                                                |
+| ------------------ | ---------------- | ------------------------------------------------------------------------- |
+| `numpy`            | 2.5.1            | Математические вычисления                                                 |
+| `matplotlib`       | 3.11.1           | Базовые графики                                                           |
+| `seaborn`          | 0.13.2           | Статистическая визуализация                                               |
+| `scikit-learn`     | 1.9.0            | Машинное обучение                                                         |
+| `python-dotenv`    | 1.2.2            | Управление секретами. Безопасное хранение паролей БД в файлах `.env`      |
+| `cryptography`     | 50.0.0           | Шифрование данных. На случай продвинутой работы с секретами внутри Python |
+| `notebook=7.4.5`   | 7.4.5            | Классический интерфейс блокнотов (альтернатива JupyterLab)                |
+:::
+
+Если у вас тоже тяга к экспериментам, можете сразу установить базовые и опциональные пакеты за один раз:
+
+:::{code} bash
 # Anaconda Prompt | (base) C:\Users\YOUR_USERNAME>
 conda create --name ds-book -c conda-forge python=3.12 jupyterlab=4.4.7 ^
   notebook=7.4.5 pandas numpy matplotlib seaborn scikit-learn ^
   python-dotenv cryptography sqlalchemy -y
+:::
+::::
 
-# ────────────────────────────────────────────────────────────────────────── #
-# Python -- 3.12 стабильный релиз из сбалансированного Anaconda Distribution
-# Jupyter Lab -- 4.4.7 для совместимости с расширением `jupyterlab_myst`
-# Jupyter Notebook -- 7.4.5 синхронизирован с базой JupyterLab 4.
-# ────────────────────────────────────────────────────────────────────────── #
+После установки активируем созданное окружение:
 
+:::{code} bash
+# Anaconda Prompt | (base) C:\Users\YOUR_USERNAME>
 conda activate ds-book
+
 # Anaconda Prompt | (ds-book) C:\Users\YOUR_USERNAME>
-```
-
-% ::::{div}
-% :class: text-sm
-
-% :::{note .simple .dropdown icon=false open=true} Зафиксированные версии
-
-% **Python** 3.12 – стабильный релиз из сбалансированного метапакета Anaconda Distribution \
-% **Jupyter Lab** 4.4.7 – зафиксирован для совместимости с расширением **jupyterlab_myst** \
-% **Jupyter Notebook** 7.4.5 – синхронизирован с базой JupyterLab 4
-% :::
-% ::::
-
-
-| Пакет                  | Версия в проекте | Назначение                                                                     |
-| ---------------------- | ---------------- | ------------------------------------------------------------------------------ |
-| **`python=3.12`**      | 3.12.13          | Ядро языка программирования                                                    |
-| **`jupyterlab=4.4.7`** | 4.4.7            | Интерактивная среда разработки                                                 |
-| **`notebook=7.4.5`**   | 7.4.5            | Интерактивная среда разработки                                                 |
-| **`pandas`**           | 3.0.5            | Классический анализ данных. Базовый инструмент обработки таблиц (DataFrames)   |
-| **`numpy`**            | 2.5.1            | Математические вычисления                                                      |
-| **`matplotlib`**       | 3.11.1           | Базовые графики                                                                |
-| **`seaborn`**          | 0.13.2           | Статистическая визуализация                                                    |
-| **`scikit-learn`**     | 1.9.0            | Машинное обучение                                                              |
-| **`python-dotenv`**    | 1.2.2            | Управление секретами. Безопасное хранение паролей БД и токенов в файлах `.env` |
-| **`cryptography`**     | 50.0.0           | Шифрование данных. На случай продвинутой работы с секретами внутри Python      |
-| **`sqlalchemy`**       | 2.0.51           | Универсальный ORM-мост между Python и реляционными БД                          |
+:::
 
 ---
 
 (env-tools-connectors)=
 ## 1.2. Установка инструментов верстки и коннекторов БД
 
-```{code} bash
-# ── Этап 2: Установка в conda инструментов верстки и коннекторов БД ──
+Теперь установим в созданное окружение `(ds-book)` инструменты верстки и пакеты для работы с БД:
 
+:::{code} bash
 # Anaconda Prompt | (ds-book) C:\Users\YOUR_USERNAME>
 conda install -c conda-forge jupyter-book pymysql jupysql jupyterlab-myst
-```
+:::
 
-| Пакет                                                                                            | Версия в проекте | Назначение                                                                          |
-| ------------------------------------------------------------------------------------------------ | ---------------- | ----------------------------------------------------------------------------------- |
-| [Jupyter Book](https://jupyterbook.org/)                                                         | 2.1.6            | Для верстки сайта из файлов Markdown и блокнотов Jupyter                            |
-| [mysql-connector-python](https://pypi.org/project/mysql-connector-python/)                       | 9.7.0            | {ref}`Драйвер базы данных MySQL для Python <mysql-connector-python>`                |
-| [pymysql](https://pypi.org/project/PyMySQL/)                                                     | 1.2.0            | Драйвер-коннектор MySQL для SQLAlchemy                                              |
-| [JupySQL](https://jupysql.readthedocs.io/en/latest/quick-start.html)                             | 0.11.1           | Расширение для работы с SQL в ячейках Jupyter c поддержкой подсветки синтаксиса     |
-| [jupyterlab-execute-time](https://jupysql.readthedocs.io/en/latest/howto/benchmarking-time.html) | 3.3.0            | Плагин для вывода времени исполнения запроса в строке статуса ячейки Jupyter Lab    |
-| [jupyterlab_myst](https://mystmd.org/guide/quickstart-jupyter-lab-myst)                          | 2.7.0            | Визуальный плагин разметки MyST для Lab. Рендерит внутри интерфейса во время работы |
+:::{table} Таблица 1.2. **Инструменты верстки и коннекторы БД**
 
-(mysql-connector-python)=
-:::{note} `mysql-connector-python`
+| Пакет                                                                                            | Версия в проекте | Назначение                                                                                                                  |
+| ------------------------------------------------------------------------------------------------ | ---------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| [Jupyter Book](https://jupyterbook.org/)                                                         | 2.1.6            | Генератор статических сайтов – инструмент для сборки (верстки) сайта из файлов Markdown и блокнотов Jupyter                 |
+| [mysql-connector-python](https://pypi.org/project/mysql-connector-python/)                       | 9.7.0            | {ref}`Драйвер базы данных MySQL для Python <mysql-connector-python>`                                                        |
+| [pymysql](https://pypi.org/project/PyMySQL/)                                                     | 1.2.0            | Драйвер-коннектор MySQL для SQLAlchemy                                                                                      |
+| [JupySQL](https://jupysql.readthedocs.io/en/latest/quick-start.html)                             | 0.11.1           | Расширение для работы с [SQL в ячейках Jupyter](#run-sql-queries) c поддержкой [подсветки синтаксиса](#highlight-magic-sql) |
+| [jupyterlab-execute-time](https://jupysql.readthedocs.io/en/latest/howto/benchmarking-time.html) | 3.3.0            | Плагин для вывода [времени исполнения запроса](#jupyterlab-execute-time) в строке статуса ячейки Jupyter Lab                |
+| [jupyterlab_myst](https://mystmd.org/guide/quickstart-jupyter-lab-myst)                          | 2.7.0            | Визуальный плагин разметки MyST для Lab. Рендерит внутри интерфейса во время работы                                         |
+:::
+
+::::{note} `mysql-connector-python`
+:label: mysql-connector-python
+
 Официальный драйвер от Oracle использовался на старте проекта при разборе {ref}`книги Элис Жао <landing-driver-choice>`. В основном стеке проекта вся работа с MySQL идет через `pymysql` + `sqlalchemy`, поэтому для работы по главам этот пакет **не требуется**.
 
 Он оставлен в проекте опционально – для отдельного разбора, где сравнивается *сырой* доступ к БД из Python (SQL в тройных кавычках, ручное управление курсором, закрытие сессии) с комфортной работой через через магию [`%%sql`](#run-sql-queries).
     
 Если захотите воспроизвести этот пример позже, драйвер ставится отдельной командой:
 
-```bash
+:::{code} bash
 # Anaconda Prompt | (base) C:\Users\YOUR_USERNAME>
 
 conda install -n ds-book -c conda-forge mysql-connector-python
-```
 :::
-
+::::
 
 :::{note} `jupyterlab_execute_time`
+:label: jupyterlab-execute-time
 
 Для автоматического вывода времени выполнения SQL-запросов в проекте используется интерфейсный плагин `jupyterlab_execute_time`. Из-за отставания версий в репозитории `conda-forge` плагин [устанавливается через `pip`](#exec-time-pip).
 
@@ -156,12 +198,12 @@ conda install -n ds-book -c conda-forge mysql-connector-python
 - или _старый_ – без поддержки AVX2.
 
 :::{card}
-Установка Polars вынесена отдельно, чтобы разобрать _грабли_ с архитектурой процессоров и показать, почему по умолчанию в `environment.yml` зафиксирован вариант через `pip`, но оставлена возможность _переключиться_ на чистую `conda` для современного железа.
+Установка Polars вынесена отдельно, чтобы разобрать _грабли_ с архитектурой процессоров и показать, почему по умолчанию в [`environment.yml`](#env-yml-file) зафиксирован вариант через `pip`, но оставлена возможность _переключиться_ на чистую `conda` для современного железа.
 :::
 
 Из [официальной документации](https://docs.pola.rs/user-guide/installation/) установка производится через менеджер `pip`. 
 
-```bash
+:::{code} bash
 # Anaconda Prompt | (ds-book) C:\Users\YOUR_USERNAME>
 
 # На современных CPU с поддержкой AVX2
@@ -169,15 +211,17 @@ pip install polars
 
 # На старых CPU без поддержки AVX2
 pip install polars[rtcompat]
-```
+:::
 
 - Обычный `pip install polars` ставит **одну версию**, оптимизированную под современные CPU. Если запустить её на старом процессоре (без AVX2), она упадет с ошибкой `Illegal instruction`, что вызовет в Jupyter Lab падение ядра `Kernel Died`.  
 - `polars[rtcompat]` (runtime compatibility) – _толстая_ установка. Она скачивает сразу **несколько версий** движка (скомпилированных под разные наборы инструкций) и во время импорта библиотеки выбирает нужный.
-    
+
+:::{table} Таблица 1.3. **Пакеты Polars под разные CPU**
 | Пакет                                                                        | Версия в проекте | Назначение                                                                                         |
 | ---------------------------------------------------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------- |
 | [Polars](https://docs.pola.rs/user-guide/installation/)                      | 1.43.2           | Аналог Pandas. Мощный современный движок на Rust для _щупанья_ альтернатив (на современных CPU)    |
 | [polars[rtcompat]](https://docs.pola.rs/user-guide/installation/#legacy-cpu) | 1.43.2           | На старых ПК: c автоматической поддержкой старых процессоров без AVX2 (через движок совместимости) |
+:::
 
 :::{important} Универсальность `polars[rtcompat]`
 :class: dropdown
@@ -189,13 +233,14 @@ pip install polars[rtcompat]
 **Разница только в размере:** `polars[rtcompat]` занимает больше места на диске (порядка 100 МБ) так как скачивает несколько версий библиотек.
 :::
 
-Поскольку `polars[rtcompat]` оказался **универсальным**, то в `environment.yml` именно он зафиксирован для установки Polars по умолчанию. 
+Поскольку `polars[rtcompat]` оказался **универсальным**, то в [`environment.yml`](#env-yml-file) именно он зафиксирован для установки Polars по умолчанию. 
 
 
 ---
+
 Окружение проекта строим на Conda. Чтобы выяснить возможность установки пакетов через `conda`, проверим их доступность в репозиториях.
 
-```bash
+:::{code} bash
 # Anaconda Prompt | (base) C:\Users\YOUR_USERNAME>
 
 conda search -c conda-forge -c defaults polars
@@ -207,14 +252,14 @@ polars                  1.43.2   pyh8da0edf_0      conda-forge
 polars                  1.44.0   pyh8da0edf_0      conda-forge
 polars                  1.44.1   pyh8da0edf_0      conda-forge
 polars                  1.44.2   pyh3138b34_0      conda-forge
-```
+:::
 
 Видим, что на современном ПК установить `polars` через `conda` можем:
 - Префикс `pyh...` в колонке Build обозначает пакет типа `noarch: python` (метапакет-обертку), который не привязан к конкретной версии Python и одинаково успешно установится и на Python 3.10, и на наш 3.12.
 
 А вот на _старом_ ПК (без AVX2) устанавливать `polars[rtcompat]` придется через `pip`.
 
-```bash
+:::{code} bash
 # Anaconda Prompt | (base) C:\Users\YOUR_USERNAME>
 
 conda search -c conda-forge -c defaults polars-runtime-compat
@@ -231,29 +276,26 @@ polars-runtime-compat   1.44.1   py310h7f95213_0   conda-forge
 polars-runtime-compat   1.44.1   py314h47234b9_0   conda-forge
 polars-runtime-compat   1.44.2   py311hd8b5709_0   conda-forge
 polars-runtime-compat   1.44.2   py314h47234b9_0   conda-forge
-```
-::::{div}
-:class: text-sm
+:::
+
 :::{warning} Для используемой в проекте версии Python 3.12:
-:class: simple dropdown
-:open: true
+:class: simple text-sm
 :icon: false
 
 - Пакет совместимости (колонка Build версия `py312...`) есть только в канале `pkgs/main` (официальный репозиторий Anaconda: defaults). В канале `conda-forge` версии для Python 3.12 на данный момент вообще нет. _То есть если устанавливать через `conda`, то необходимо добавить в установку основной канал `-c defaults`._
 - Доступная версия в `pkgs/main` сильно устарела – 1.41.2 (тогда как в PyPI уже доступна 1.44.2). Между версиями Polars 1.41 и 1.44 разработчики могли исправить баги интеграции с SQLAlchemy или оптимизировать чтение из MySQL. _Использовать старую версию пакета в проекте – это шаг назад (лишиться свежих исправлений и оптимизаций)._
 - В экосистеме `pip` (на PyPI) такой проблемы нет – там всегда лежит актуальный универсальный wheel-пакет, который без проблем развернется в нашем окружении под Python 3.12.
 :::
-::::
 
 Поскольку каналы Conda отстают от релизов и не имеют нужной сборки под Python 3.12, установку `polars[rtcompat]` фиксируем через `pip`.
 
 ---
-Наличие _точечно различающихся_ окружений в принципе нормальная практика в Data Science: на слабом железе используется совместимый рантайм `polars[rtcompat]`, а на современном – максимально оптимизированный `polars`. 
 
-Поэтому при сборке окружения вручную, итоговый Этап 3 представляет два варианта _на выбор_:
+Наличие точечно различающихся окружений в принципе нормальная практика в Data Science: на слабом железе используется совместимый рантайм `polars[rtcompat]`, а на современном – максимально оптимизированный `polars`.
 
-```bash
-# ── Этап 3. Установка Polars ── 
+Поэтому при сборке окружения вручную имеем два варианта *на выбор*:
+
+:::{code} bash
 # Anaconda Prompt | C:\Users\YOUR_USERNAME>
 
 # Вариант 1: на любых CPU -- Универсальный установщик через `pip`
@@ -263,24 +305,21 @@ pip install polars[rtcompat]
 # Вариант 2: только на современных CPU с AVX2 -- через `conda`
 # (base)
 conda install -n ds-book --override-channels -c conda-forge polars
-```
-::::{div}
-:class: text-sm
+:::
+
 :::{warning} Для установки в `conda` используем строгий и изолированный синтаксис:
-:class: simple dropdown
-:open: true
+:class: simple text-sm
 :icon: false
 
-- `-n ds-book` – запускаем команду из (base), благодаря чему окружение (ds-book) остается _холодным_ и Windows не блокирует его файлы.
+- `-n ds-book` – запускаем команду из `(base)`, благодаря чему окружение `(ds-book)` остается холодным и Windows не блокирует его файлы.
 - `--override-channels` – указываем Conda игнорировать глобальные настройки каналов в файле `.condarc`, чтобы исключить любые конфликты конфигураций.
 :::
-::::
 
 Работая над проектом на двух разных машинах, я использую оба сценария:
 - на ПК с современным CPU работает чистый `polars` из `conda`;
 - на старом ПК – универсальный `polars[rtcompat]` из `pip`.
 
-Чтобы убедиться, что библиотека установлена корректно и не уронит ядро, разумно заранее проверить ее импорт в терминале и/или в тестовой ячейке JupyterLab:
+Чтобы убедиться, что библиотека установлена корректно и не уронит ядро, сразу проверим ее импорт в терминале и/или в тестовой ячейке JupyterLab:
 
 :::{code} python
 # Anaconda Prompt | (ds-book) | Python
@@ -313,10 +352,10 @@ print(pl.__version__)
 
 Окружение создано, все требуемые пакеты установлены – на этом можно было бы настройку рабочего пространства завершить.
 
-Но это не наш метод. Потому что может сложиться ситуация, когда нам понадобится созданное окружение воссоздать. Поэтому потратим ещё какое-то количество времени и сохраним (зафиксируем) нашу работу в специальный файл зависимостей {ref}`environment.yml <env-yml-file>`.
+Но это не наш метод. Потому что может сложиться ситуация, когда нам понадобится созданное окружение воссоздать. Поэтому потратим ещё какое-то количество времени и сохраним (зафиксируем) нашу работу в специальный файл зависимостей [`environment.yml`](#env-yml-file).
 
 - С одной стороны, поскольку `conda` создает окружения в своей системной папке `C:\Users\YOUR_USERNAME\anaconda3\envs`, нам не обязательно сейчас находиться в корне проекта. То есть можем создать файл зависимостей в любом месте, а уже потом перенести в папку проекта.
-- Однако по уму создавать {ref}`environment.yml <env-yml-file>` лучше все-таки сразу в корне проекта. Поэтому папку проекта создадим сразу.
+- Однако по уму создавать [`environment.yml`](#env-yml-file) лучше все-таки сразу в корне проекта. Поэтому папку проекта создадим сразу.
 
 ::::{note} Олдскульная привычка – отделять мух от котлет:
 :class: dropdown
@@ -345,11 +384,11 @@ mkdir Learning-SQL && cd Learning-SQL
 
 Наконец, готовы создать _волшебный_ файл, в котором будут зафиксированы все зависимости созданного нами окружения. Создадим его, находясь в нашем окружении _(об этом подсказывает в скобках имя окружения (ds-book) перед текстом командной строки)_:
 
-```bash
+:::{code} bash
 # Anaconda Prompt | (ds-book) D:\GitHub\Books\Learning-SQL>
 
 conda env export --no-builds > environment.yml
-```
+:::
 
 После создания открываем `environment.yml` (например, в [VS Code](#vscode-service-ops)) и ... вручную убираем лишнее, корректируем, добавляем комментарии, чтобы получить чистый понятный завершенный вариант, готовый к развертыванию на любом компе:
 
@@ -363,11 +402,10 @@ conda env export --no-builds > environment.yml
 (env-reproduce)=
 ## 1.5. Воспроизведение окружения 
 
-При наличии файла `environment.yml` создание окружения на другом компе сводится к одной простой команде
+При наличии файла `environment.yml` создание окружения на другом компьютере сводится к одной простой команде. Находясь в корне планируемого проекта в базовом окружении:
 
 :::{code} bash
-# Находясь в корне планируемого проекта в базовом окружении
-# Anaconda Prompt: (base) D:\GitHub\Books\Learning-SQL>
+# Anaconda Prompt | (base) D:\GitHub\Books\Learning-SQL>
 
 conda env create -f environment.yml
 :::
@@ -378,10 +416,9 @@ conda env create -f environment.yml
 ## 1.6. Краткий чек-лист
 
 :::{code} bash
-# Этап 1: создание conda-окружения и установка базовых пакетов
+# Этап 1: создание conda-окружения (ds-book) и установка базовых пакетов
 conda create --name ds-book -c conda-forge python=3.12 jupyterlab=4.4.7 ^
-  notebook=7.4.5 pandas numpy matplotlib seaborn scikit-learn ^
-  python-dotenv cryptography sqlalchemy -y
+  pandas sqlalchemy -y
 
 # Активация окружения
 conda activate ds-book
@@ -399,13 +436,11 @@ conda env export --no-builds > environment.yml
 conda env create -f environment.yml
 :::
 
-::::{seealso} Сопутствующий СheatSheet
-:class: dropdown
+::::{seealso} Quick CheatSheet
+:class: dropdown text-sm simple
+:icon: false
 
-:::{div}
-:class: text-xs
-_Команды которые пригодятся / могут пригодиться при настройке / тестировании окружения_
-:::
+Команды которые могут пригодиться при настройке окружения
 
 :::{code} bash
 # Практически НЕ используется:
