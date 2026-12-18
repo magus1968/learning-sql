@@ -59,19 +59,24 @@ abbreviations:
 
 Однако при проверке доступных версий в канале `conda-forge` оказывается, что последняя доступная там сборка – 3.2.0 от 13 сен. 2024 г.:
 
-```bash
+:::{code} bash
 conda search -c conda-forge --override-channels jupyterlab_execute_time
 
 # Name                   Version  Build         Channel
 jupyterlab_execute_time  2.0.1    pyhd8ed1ab_0  conda-forge
 ...                      ...      ...           ...
 jupyterlab_execute_time  3.2.0    pyhd8ed1ab_1  conda-forge
-```
-
-То есть разработчики опубликовали версию 3.3.0 на `PyPI`, но до сих пор не обновили рецепт в `conda-forge`, где все еще лежит билд 3.2.0.
+:::
 
 ::::{div}
 :label: exec-time-pip
+
+То есть разработчики опубликовали версию 3.3.0 на `PyPI`, но до сих пор не обновили рецепт в `conda-forge`, где все еще лежит билд 3.2.0[^b].
+
+[^b]: На момент написания раздела в `conda-forge` была доступна только версия `3.2.0`, поэтому далее показан сценарий установки свежего релиза через `python -m pip` (типовой приём для случаев, когда обновления в Conda отстают от PyPI).
+    %\
+    В декабре 2026 года в `conda-forge` появилась актуальная версия `3.4.0`, и её можно установить штатно командой `conda install -c conda-forge jupyterlab_execute_time`.
+
 Чтобы установить актуальную версию, придется использовать менеджер `pip`:
 
 :::{code} bash
@@ -79,7 +84,7 @@ jupyterlab_execute_time  3.2.0    pyhd8ed1ab_1  conda-forge
 conda activate ds-book
 
 # Anaconda Prompt | (ds-book) C:\Users\YOUR_USERNAME>
-pip install jupyterlab_execute_time
+python -m pip install jupyterlab_execute_time
 :::
 
 Так в итоговом файле зависимостей [environment.yml](#env-yml-file) появляется секция `pip`.
