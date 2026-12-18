@@ -15,14 +15,13 @@ dependencies:
   # Анализ данных и визуализация
   - pandas>=3.0.3
   # - polars>=1.43.2                    # на современных CPU с поддержкой AVX2
-  # - numpy>=2.5.1
   # - matplotlib>=3.11.0
   # - seaborn>=0.13.2
   # - scikit-learn>=1.9.0
 
   # Работа с БД
   - sqlalchemy>=2.0.51
-  - pymysql=1.2.0
+  - pymysql>=1.2.0
   - jupysql=0.11.1
   # - mysql-connector-python>=9.7.0   # опционально: драйвер из книги Элис Жао
 
