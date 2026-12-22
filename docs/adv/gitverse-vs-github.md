@@ -26,6 +26,9 @@ abbreviations:
     Polars: Мощный аналог Pandas на Rust/Python
 ---
 
+::::{div}
+:label: gitverse-intro
+
 :::{div}
 :class: shaded p-4 rounded-sm
 
@@ -35,8 +38,9 @@ abbreviations:
 - Если да – как использовать GitHub и GitVerse в параллели с одним локальным репозиторием?
 :::
 
-(gitverse-intro)=
 Итак, [настроен](#git-ssh-remote) один удаленный репозиторий _origin_, который указывает на GitHub. Чтобы отправлять код **раздельно** на две платформы (GitHub и GitVerse), нужно добавить GitVerse как второй удаленный репозиторий.
+
+::::
 
 (gitverse-account)=
 ## Создание учетной записи GitVerse
