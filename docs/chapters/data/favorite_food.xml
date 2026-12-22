@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+
+<resultset statement="SELECT * FROM favorite_food" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <row>
+	<field name="person_id">1</field>
+	<field name="food">cookies</field>
+  </row>
+
+  <row>
+	<field name="person_id">1</field>
+	<field name="food">nachos</field>
+  </row>
+
+  <row>
+	<field name="person_id">1</field>
+	<field name="food">pizza</field>
+  </row>
+</resultset>
