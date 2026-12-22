@@ -124,12 +124,17 @@ CPU times: total: 0 ns
 Wall time: 45 ms
 :::
 
+::::{div}
+:label: exec-wall-time
+
 :::{glossary}
 Wall time
 : Астрономическое время – фактическое время от запуска ячейки {kbd}`Shift` + {kbd}`Enter` до вывода результата в интерфейс.
 :::
+::::
 
 :::{note} Почему в Windows `CPU times` бывает больше `Wall time`
+:label: exec-cpu-times
 
 На быстрых запросах в выводе `%%time` можно встретить на первый взгляд странную картину: `CPU times: total: 15.6 ms` при `Wall time: 2.49 ms`. Это нормальный артефакт системного таймера Windows:
 
