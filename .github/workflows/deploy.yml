@@ -48,15 +48,6 @@ jobs:
           google-site-verification: google9c04e323dafeecfe.html
           EOF
 
-          cat << 'EOF' > ./_build/html/yandex_9e7065254b91ec99.html
-          <html>
-              <head>
-                  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-              </head>
-              <body>Verification: 9e7065254b91ec99</body>
-          </html>
-          EOF
-
           cat << EOF > ./_build/html/robots.txt
           User-agent: *
           Allow: /
@@ -70,14 +61,8 @@ jobs:
           base_url = "https://" + "magus1968.github.io/learning-sql"
           ns = "http://" + "www.sitemaps.org/schemas/sitemap/0.9"
           build_dir = pathlib.Path("./_build/html")
-          exclude = {"google9c04e323dafeecfe.html", "yandex_9e7065254b91ec99.html", "404.html"}
+          exclude = {"google9c04e323dafeecfe.html", "404.html"}
           today = datetime.date.today().isoformat()
-
-          index_file = build_dir / "index.html"
-          index_html = index_file.read_text(encoding="utf-8")
-          yandex_meta = "<meta name=\"yandex-verification\" content=\"9e7065254b91ec99\" />"
-          if yandex_meta not in index_html:
-              index_file.write_text(index_html.replace("<head>", f"<head>\n    {yandex_meta}", 1), encoding="utf-8")
 
           urls = []
           for html_file in sorted(build_dir.rglob("*.html")):
