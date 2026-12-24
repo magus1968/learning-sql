@@ -73,6 +73,12 @@ jobs:
           exclude = {"google9c04e323dafeecfe.html", "yandex_9e7065254b91ec99.html", "404.html"}
           today = datetime.date.today().isoformat()
 
+          index_file = build_dir / "index.html"
+          index_html = index_file.read_text(encoding="utf-8")
+          yandex_meta = "<meta name=\"yandex-verification\" content=\"9e7065254b91ec99\" />"
+          if yandex_meta not in index_html:
+              index_file.write_text(index_html.replace("<head>", f"<head>\n    {yandex_meta}", 1), encoding="utf-8")
+
           urls = []
           for html_file in sorted(build_dir.rglob("*.html")):
               rel = html_file.relative_to(build_dir).as_posix()
