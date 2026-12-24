@@ -39,6 +39,64 @@ jobs:
         run: npm install -g jupyter-book
       - name: Build HTML Assets
         run: jupyter-book build --html
+      - name: Generate SEO & verification files
+        run: |
+          HOST="magus1968.github.io"
+          SITE="https://${HOST}/learning-sql"
+
+          cat << 'EOF' > ./_build/html/google9c04e323dafeecfe.html
+          google-site-verification: google9c04e323dafeecfe.html
+          EOF
+
+          cat << 'EOF' > ./_build/html/yandex_9e7065254b91ec99.html
+          <html>
+              <head>
+                  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+              </head>
+              <body>Verification: 9e7065254b91ec99</body>
+          </html>
+          EOF
+
+          cat << EOF > ./_build/html/robots.txt
+          User-agent: *
+          Allow: /
+
+          Sitemap: ${SITE}/sitemap.xml
+          EOF
+
+          python3 -c '
+          import pathlib, datetime, xml.sax.saxutils as sax
+
+          base_url = "https://" + "magus1968.github.io/learning-sql"
+          ns = "http://" + "www.sitemaps.org/schemas/sitemap/0.9"
+          build_dir = pathlib.Path("./_build/html")
+          exclude = {"google9c04e323dafeecfe.html", "yandex_9e7065254b91ec99.html", "404.html"}
+          today = datetime.date.today().isoformat()
+
+          urls = []
+          for html_file in sorted(build_dir.rglob("*.html")):
+              rel = html_file.relative_to(build_dir).as_posix()
+              if rel in exclude:
+                  continue
+              if rel == "index.html":
+                  loc = f"{base_url}/"
+              elif rel.endswith("/index.html"):
+                  loc = f"{base_url}/{rel[:-10]}"
+              else:
+                  loc = f"{base_url}/{rel}"
+              urls.append(loc)
+
+          lines = [
+              "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+              f"<urlset xmlns=\"{ns}\">"
+          ]
+          for loc in urls:
+              lines.append(f"  <url><loc>{sax.escape(loc)}</loc><lastmod>{today}</lastmod></url>")
+          lines.append("</urlset>")
+
+          (build_dir / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          print(f"Generated sitemap.xml with {len(urls)} URLs")
+          '
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:
