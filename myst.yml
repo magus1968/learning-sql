@@ -37,6 +37,7 @@ site:
     favicon: assets/site_logo.png # favicon.ico
     logo: assets/site_logo.png
     logo_text: SQL Lab в JupyterLab
+    analytics_google: G-RQY0BMB0XK
   # Навигация: ссылки – это веб-путь (URL-маршрут) внутри сгенерированного
   # сайта /website-metadata, а не физический путь к файлу /path/to/document
   # nav:
