@@ -62,3 +62,4 @@ project:
         - file: docs/appx/readme.md
         - file: docs/appx/about-summary.md
         - file: docs/appx/simulative.ipynb
+        - file: docs/appx/draft.md
